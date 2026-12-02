@@ -7,22 +7,9 @@ canvas.width = tileSize * 16;
 canvas.height = tileSize * 9
 
 const collisionData = collisionsExampleLevel1.parse2D(); 
-const collisionBlocks = [];
 
-// Luo pelin tason palikoille collisionit
-collisionData.forEach((row, y) => {
-    row.forEach((symbol, x) => {
-        if (symbol !== 0) {
-            // Luo uuden collisionin collisionBlocks listaan
-            collisionBlocks.push(new CollisionBlock({
-                position: {
-                    x: x * 64,
-                    y: y * 64,
-                }
-            }))
-        }
-    })
-})
+// Luo pelin tason palikoille collisionit 2D datasta
+const collisionBlocks = collisionData.createObjectsFrom2D();
 
 const level1Background = new Sprite({
     position: {
