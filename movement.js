@@ -1,9 +1,16 @@
+// Lisätään pelaajalle liikkuvuus
+
 window.addEventListener('keydown', (event) => {
+    console.log(event.key)
     switch (event.key) {
         case 'w':
-            if (player.velocity.y === 0) player.velocity.y = -20
-
+        // Hyppy
+            if (player.jumpCount < player.maxJumps) {
+                player.velocity.y = -14
+                player.jumpCount++ 
+            }
             break
+
         case 'a':
         // Liiku vasemmalle
             keys.a.pressed = true

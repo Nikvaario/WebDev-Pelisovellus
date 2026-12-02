@@ -16,7 +16,11 @@ class Player {
         this.sides = {
             bottom: this.position.y + this.height
         }
-        this.cravity = 1
+        // Max hypyt ja hyppylaskuri, cravity määrittää hyppyä
+        this.cravity = 0.5
+
+        this.jumpCount = 0
+        this.maxJumps = 2
     }
     // metodi jolla luodaan pelaajan ulkonäkö
     draw() {
@@ -32,7 +36,11 @@ class Player {
         // pohjan päällä/yläpuolella
         if (this.sides.bottom + this.velocity.y < canvas.height) {
             this.velocity.y += this.cravity
-        } else this.velocity.y = 0
-
+            // velocity hyppyihin
+            if (this.velocity.y > 15) this.velocity.y = 15
+        } else {
+        this.velocity.y = 0
+        this.jumpCount = 0
+        }
     }
 }

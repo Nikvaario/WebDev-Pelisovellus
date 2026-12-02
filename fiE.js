@@ -17,6 +17,8 @@ const level1Background = new Sprite({
 //Luodaan uusi pelaaja
 const player = new Player()
 
+const maxJumps = 2
+
 const keys = {
     w: {
         pressed: false
