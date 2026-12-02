@@ -33,6 +33,11 @@ class Player {
         this.position.y += this.velocity.y
         this.sides.bottom = this.position.y + this.height
 
+        // Kentän reunat
+        
+        if (this.position.x < 0) this.position.x = 0
+        if (this.position.x + this.width > levelWidth) this.position.x = levelWidth - this.width
+
         // pohjan päällä/yläpuolella
         if (this.sides.bottom + this.velocity.y < canvas.height) {
             this.velocity.y += this.cravity

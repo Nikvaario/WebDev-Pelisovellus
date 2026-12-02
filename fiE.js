@@ -17,8 +17,6 @@ const level1Background = new Sprite({
 //Luodaan uusi pelaaja
 const player = new Player()
 
-const maxJumps = 2
-
 const keys = {
     w: {
         pressed: false
@@ -31,6 +29,23 @@ const keys = {
     },
 }
 
+// kamera
+const camera = {
+    x: 0
+}
+
+// Taustan leveys pikseleinä
+const levelWidth = 2048
+
+function updateCamera() {
+
+    // Pelaaja ruudun keskelle
+    camera.x = player.position.x + player.width / 2 - canvas.width / 2
+
+    // Jotta kamera pysyy kentässä
+    camera.x = Math.max(0, Math.min(camera.x, levelWidth -canvas.width))
+}
+
 //animaatio looppi
 //let bottom = y + 100;
 function animate() {
@@ -38,16 +53,26 @@ function animate() {
     //c.fillStyle = "white";
     //c.fillRect(0, 0, canvas.width, canvas.height);
 
-    level1Background.draw();
-
     // Pelaajan nopeus
     player.velocity.x = 0
     if (keys.d.pressed) player.velocity.x = 5
     else if (keys.a.pressed) player.velocity.x = -5
 
-    // kutsuu metodeja, jotka löytyy pelaajaluokasta
-    player.draw()
+    // kutsuu metodia, joka löytyy pelaajaluokasta
     player.update()
+
+    // kutsuu kamera funktiota
+    updateCamera()
+
+    c.clearRect(0, 0, canvas.width, canvas.height)
+
+    c.save()
+    c.translate(-camera.x, 0)
+
+    level1Background.draw()
+    player.draw()
+
+    c.restore()
 }
 
 animate()
