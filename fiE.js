@@ -1,3 +1,6 @@
+import { Kolikko } from './kolikko/kolikko.js';
+
+
 // Draws a 16:9 ratio canvas to screen based on the size of a single tile
 const canvas = document.querySelector("canvas");
 const c = canvas.getContext("2d");
@@ -46,6 +49,10 @@ function animate() {
     // kutsuu metodeja, jotka löytyy pelaajaluokasta
     player.draw()
     player.update()
+    coin.draw
 }
 
 animate()
+
+const coin = new Kolikko();
+coin.draw()
