@@ -22,3 +22,11 @@ Array.prototype.parse2D = function () {
 }
 
 const parsedData = collisionsExampleLevel1.parse2D();
+
+parsedData.forEach((row) => {
+    row.forEach((symbol) => {
+        if (symbol !== 0) {
+            // Luo uusi collision collisionBlocks listaan
+        }
+    })
+})
