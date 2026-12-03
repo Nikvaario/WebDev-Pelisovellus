@@ -1,6 +1,6 @@
 // TODO: Tämä tiedosto menee Luokat kansioon, kun sellainen luodaan
 
-export class Sprite {
+class Sprite {
     constructor({position, imageSrc}) {
         this.position = position; // Kuvan ankkurisijainti
         this.image = new Image(); 

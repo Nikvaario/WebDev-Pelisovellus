@@ -1,5 +1,3 @@
-import { Sprite } from './sprite.js';
-
 export class Kolikko {
     constructor() {
         this.position = {
@@ -10,6 +8,8 @@ export class Kolikko {
         this.sprite = new Sprite({
             position: this.position,
             imageSrc: './kolikko/kolikko-edestä.png'
+
+            
         })
 
         this.width = 100;
