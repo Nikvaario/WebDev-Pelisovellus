@@ -6,6 +6,11 @@ const tileSize = 64;
 canvas.width = tileSize * 16;
 canvas.height = tileSize * 9
 
+const collisionData = collisionsExampleLevel1.parse2D(); 
+
+// Luo pelin tason palikoille collisionit 2D datasta
+const collisionBlocks = collisionData.createObjectsFrom2D();
+
 const level1Background = new Sprite({
     position: {
         x: 0,
@@ -38,7 +43,11 @@ function animate() {
     //c.fillStyle = "white";
     //c.fillRect(0, 0, canvas.width, canvas.height);
 
+    // Piirtää näytölle tason sekä palikoiden collisionit
     level1Background.draw();
+    collisionBlocks.forEach(CollisionBlock => {
+        CollisionBlock.draw();
+    })
 
     // Pelaajan nopeus
     player.velocity.x = 0
