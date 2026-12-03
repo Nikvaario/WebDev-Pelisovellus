@@ -20,7 +20,7 @@ const level1Background = new Sprite({
 })
 
 //Luodaan uusi pelaaja
-const player = new Player()
+const player = new Player({collisionBlocks})
 
 const maxJumps = 2
 
