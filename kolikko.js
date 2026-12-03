@@ -1,4 +1,4 @@
-export class Kolikko {
+class Kolikko {
     constructor() {
         this.position = {
             x: 600,
@@ -7,24 +7,12 @@ export class Kolikko {
 
         this.sprite = new Sprite({
             position: this.position,
-            imageSrc: './kolikko/kolikko-edestä.png'
+            imageSrc: './kolikko-edestä.png'
 
             
         })
 
         this.width = 100;
         this.height = 100;
-    }
-
-    draw() {
-        if (!this.sprite.loaded) return
-
-        c.drawImage(
-            this.sprite.image,
-            this.position.x,
-            this.position.y,
-            this.width,
-            this.height
-        )
     }
 }

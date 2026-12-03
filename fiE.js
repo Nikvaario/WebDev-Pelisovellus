@@ -29,6 +29,8 @@ const keys = {
     },
 }
 
+const coin = new Kolikko();
+
 //animaatio looppi
 //let bottom = y + 100;
 function animate() {
@@ -46,10 +48,7 @@ function animate() {
     // kutsuu metodeja, jotka löytyy pelaajaluokasta
     player.draw()
     player.update()
-    coin.draw
+    coin.sprite.draw()
 }
 
 animate()
-
-const coin = new Kolikko();
-coin.draw()
