@@ -24,7 +24,7 @@ class Player {
         this.collisionBlocks = collisionBlocks;
 
         this.jumpCount = 0
-        this.maxJumps = 4
+        this.maxJumps = 2
     }
     // metodi jolla luodaan pelaajan ulkonäkö
     draw() {

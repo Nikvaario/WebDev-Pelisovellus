@@ -1,3 +1,22 @@
 body {
-    background-color: midnightblue;
+    background-color: lightskyblue;
+    background-image: url("tausta.png");
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+h1 {
+    color: black;
+    text-align: center;
+}
+
+.center {
+    color: black;
+    font-size: 30px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 700px;
 }
