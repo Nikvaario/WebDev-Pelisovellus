@@ -1,8 +1,7 @@
 // Luodaan pelaaja luokka, jossa annetaan ominaisuudet pelaajalle
-class Player {
-    constructor({
-        collisionBlocks = []
-    }) {
+class Player extends Sprite {
+    constructor({collisionBlocks = [], imageSrc, frames = 1}) {
+        super({imageSrc, frames});
         this.position = {
             x: 200,
             y: 200
@@ -13,8 +12,6 @@ class Player {
             y: 0,
         }
 
-        this.width = 25;
-        this.height = 25;
         this.sides = {
             bottom: this.position.y + this.height
         }
@@ -27,10 +24,10 @@ class Player {
         this.maxJumps = 4
     }
     // metodi jolla luodaan pelaajan ulkonäkö
-    draw() {
+    /*draw() {
         c.fillStyle = 'red';
         c.fillRect(this.position.x, this.position.y, this.width, this.height);
-    }
+    }*/
 // Päivittää pelaajan sijaintia
     update() {
         this.position.x += this.velocity.x
@@ -38,6 +35,9 @@ class Player {
         this.checkForHorizontalCollisions();
         this.applyGravity();
         this.checkForVerticalCollisions();
+
+        c.fillStyle = 'rgba(0, 0, 255, 0.5)';
+        c.fillRect(this.position.x, this.position.y, this.width, this.height);
 
         // pohjan päällä/yläpuolella
         if (this.sides.bottom + this.velocity.y < canvas.height) {
