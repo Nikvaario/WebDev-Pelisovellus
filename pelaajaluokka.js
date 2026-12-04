@@ -37,6 +37,15 @@ class Player {
 
         this.checkForHorizontalCollisions();
         this.applyGravity();
+
+        this.updateHitbox();
+        // tää näyttää sen hitboxin, voi poistaa ku on valmis.
+        c.fillRect(
+            this.hitbox.position.x,
+            this.hitbox.position.y,
+            this.hitbox.width,
+            this.hitbox.height
+        )
         this.checkForVerticalCollisions();
 
         // pohjan päällä/yläpuolella
@@ -46,15 +55,15 @@ class Player {
         } else {
         this.velocity.y = 0
         this.jumpCount = 0
-        }
-    }
+        }   
+    };
 
     checkCollisions(collisionBlock) {
         let collision = false;
-        if (this.position.x <= collisionBlock.position.x + collisionBlock.width &&
-                this.position.x + this.width >= collisionBlock.position.x &&
-                this.position.y <= collisionBlock.position.y + collisionBlock.height &&
-                this.position.y + this.height >= collisionBlock.position.y
+        if (this.hitbox.position.x <= collisionBlock.position.x + collisionBlock.width &&
+                this.hitbox.position.x + this.width >= collisionBlock.position.x &&
+                this.hitbox.position.y <= collisionBlock.position.y + collisionBlock.height &&
+                this.hitbox.position.y + this.height >= collisionBlock.position.y
             ) {
                 collision = true;
             }
@@ -92,13 +101,27 @@ class Player {
             if (this.checkCollisions(collisionBlock)) {
                 if (this.velocity.y < 0) {
                     this.velocity.y = 0;
-                    this.position.y = collisionBlock.position.y + collisionBlock.height + 0.01;
+                    const offset = this.hitbox.position.y - this.position.y;
+                    this.position.y = collisionBlock.position.y + collisionBlock.height - offset + 0.01;
                     break;
                 } else if (this.velocity.y > 0) {
-                    this.position.y = collisionBlock.position.y - this.height - 0.01;
+                    const offset =
+                        this.hitbox.position.y - this.position.y + this.hitbox.height;
+                    this.position.y = collisionBlock.position.y - offset - 0.01;
                     break;
                 }
             }
         }
     }
+
+    updateHitbox() {
+        this.hitbox = {
+            position: {
+                x: this.position.x + 50, // vaihda nää luvut kun näet pelaajan kunnolla.
+                y: this.position.y + 30,
+            },
+            width: 50,
+            height: 50,
+        }  
+    } 
 }
