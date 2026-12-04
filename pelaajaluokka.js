@@ -15,7 +15,6 @@ class Player extends Sprite {
         this.sides = {
             bottom: this.position.y + this.height
         }
-
         // Max hypyt ja hyppylaskuri, cravity määrittää hyppyä
         this.cravity = 0.5
 
@@ -24,14 +23,21 @@ class Player extends Sprite {
         this.jumpCount = 0
         this.maxJumps = 4
     }
-
-    // Päivittää pelaajan sijaintia
+    // metodi jolla luodaan pelaajan ulkonäkö
+    /*draw() {
+        c.fillStyle = 'red';
+        c.fillRect(this.position.x, this.position.y, this.width, this.height);
+    }*/
+// Päivittää pelaajan sijaintia
     update() {
         this.position.x += this.velocity.x
 
         this.checkForHorizontalCollisions();
         this.applyGravity();
         this.checkForVerticalCollisions();
+
+        c.fillStyle = 'rgba(0, 0, 255, 0.5)';
+        c.fillRect(this.position.x, this.position.y, this.width, this.height);
 
         // pohjan päällä/yläpuolella
         if (this.sides.bottom + this.velocity.y < canvas.height) {

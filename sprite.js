@@ -12,11 +12,10 @@ class Sprite {
         this.image.src = imageSrc; // Kuvatiedosto
         this.loaded = false;
 
-        // Animaation muuttujat
-        this.frames = frames; // Kuinka monta kuvaa animaatiossa on
+        this.frames = frames;
         this.currentFrame = 0;
         this.elapsedFrames = 0;
-        this.frameBuffer = 4; // Kuinka paljon aikaa kuvien vaihtumiseen käytetään
+        this.frameBuffer = 4;
     }
 
     // Piirtää kuvan näytölle, mikäli kuvaan viitattu tiedosto on ladattu
@@ -42,12 +41,9 @@ class Sprite {
             this.width,
             this.height)
 
-        if (this.frames != 1) {
-            this.updateFrames();
-        }
+        this.updateFrames();
     }
 
-    // Suorittaa spriten animaatiota
     updateFrames() {
         this.elapsedFrames++;
         if (this.elapsedFrames % this.frameBuffer === 0) {
