@@ -20,11 +20,7 @@ const level1Background = new Sprite({
 })
 
 //Luodaan uusi pelaaja
-const player = new Player({
-    collisionBlocks,
-    imageSrc: "./Assets/king/idle.png",
-    frames: 11
-})
+const player = new Player({collisionBlocks})
 
 const maxJumps = 2
 
