@@ -13,7 +13,9 @@ class Sprite {
         this.loaded = false;
 
         this.frames = frames;
-        this.frameBuffer = 2;
+        this.currentFrame = 0;
+        this.elapsedFrames = 0;
+        this.frameBuffer = 4;
     }
 
     // Piirtää kuvan näytölle, mikäli kuvaan viitattu tiedosto on ladattu
@@ -21,12 +23,13 @@ class Sprite {
         if (!this.loaded) return
         const cropBox = {
             position: {
-                x: 0,
+                x: this.width * this.currentFrame,
                 y: 0,
             },
             width: this.width,
             height: this.height,
         }
+
         c.drawImage(
             this.image, 
             cropBox.position.x,
@@ -38,5 +41,14 @@ class Sprite {
             this.width,
             this.height)
 
+        this.updateFrames();
+    }
+
+    updateFrames() {
+        this.elapsedFrames++;
+        if (this.elapsedFrames % this.frameBuffer === 0) {
+            if (this.currentFrame < this.frames - 1) this.currentFrame++;
+            else this.currentFrame = 0;
+        }
     }
 }
