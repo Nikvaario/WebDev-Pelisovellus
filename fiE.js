@@ -6,6 +6,11 @@ const tileSize = 64;
 canvas.width = tileSize * 16;
 canvas.height = tileSize * 9
 
+const collisionData = collisionsExampleLevel1.parse2D(); 
+
+// Luo pelin tason palikoille collisionit 2D datasta
+const collisionBlocks = collisionData.createObjectsFrom2D();
+
 const level1Background = new Sprite({
     position: {
         x: 0,
@@ -15,7 +20,13 @@ const level1Background = new Sprite({
 })
 
 //Luodaan uusi pelaaja
-const player = new Player()
+const player = new Player({
+    collisionBlocks,
+    imageSrc: "./Assets/king/idle.png",
+    frames: 11
+})
+
+const maxJumps = 2
 
 const keys = {
     w: {
@@ -52,6 +63,8 @@ function animate() {
     window.requestAnimationFrame(animate)
     //c.fillStyle = "white";
     //c.fillRect(0, 0, canvas.width, canvas.height);
+
+    level1Background.draw();
 
     // Pelaajan nopeus
     player.velocity.x = 0
