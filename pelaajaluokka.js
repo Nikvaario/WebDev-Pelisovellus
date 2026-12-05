@@ -28,15 +28,8 @@ class Player extends Sprite {
     // Päivittää pelaajan sijaintia
     update() {
         this.position.x += this.velocity.x
-
-        this.checkForHorizontalCollisions();
-        this.applyGravity();
-        this.checkForVerticalCollisions();
-
-        // Kentän reunat
-        
-        if (this.position.x < 0) this.position.x = 0
-        if (this.position.x + this.width > levelWidth) this.position.x = levelWidth - this.width
+        this.position.y += this.velocity.y
+        this.sides.bottom = this.position.y + this.height
 
         // pohjan päällä/yläpuolella
         if (this.sides.bottom + this.velocity.y < canvas.height) {
