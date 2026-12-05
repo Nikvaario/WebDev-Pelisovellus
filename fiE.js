@@ -23,8 +23,34 @@ const level1Background = new Sprite({
 const player = new Player({
     collisionBlocks,
     imageSrc: "./Assets/king/idle.png",
-    frames: 11
-})
+    frames: 11,
+    animations: {
+        idleRight: {
+            frames: 11,
+            frameBuffer: 10,
+            loop: true,
+            imageSrc: "./Assets/king/idle.png",
+        },
+        idleLeft: {
+            frames: 11,
+            frameBuffer: 10,
+            loop: true,
+            imageSrc: "./Assets/king/idleLeft.png",
+        },
+        runRight: {
+            frames: 8,
+            frameBuffer: 10,
+            loop: true,
+            imageSrc: "./Assets/king/runRight.png",
+        },
+        runLeft: {
+            frames: 8,
+            frameBuffer: 10,
+            loop: true,
+            imageSrc: "./Assets/king/runLeft.png",
+        },
+    }
+    })
 
 const maxJumps = 2
 
@@ -72,13 +98,23 @@ function animate() {
 
     // Pelaajan nopeus
     player.velocity.x = 0
-    if (keys.d.pressed) player.velocity.x = 5
-    else if (keys.a.pressed) player.velocity.x = -5
+    if (keys.d.pressed) {
+        player.switchSprite('runRight')
+        player.velocity.x = 5
+        player.lastDirection = 'right'
+    } else if (keys.a.pressed) {
+        player.switchSprite('runLeft')
+        player.velocity.x = -5
+        player.lastDirection = 'left'
+    } else {
+        if (player.lastDirection === 'left') player.switchSprite('idleLeft')
+    else player.switchSprite('idleRight')
+    }
 
     // kutsuu metodia, joka löytyy pelaajaluokasta
     player.update()
 
-    // kutsuu kamera funktiota
+    // kutsuu kamera funktiota, siirretään pelaajaa kameran mukana
     updateCamera()
 
     c.clearRect(0, 0, canvas.width, canvas.height)

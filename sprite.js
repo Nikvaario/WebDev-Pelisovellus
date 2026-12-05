@@ -1,7 +1,7 @@
 // TODO: Tämä tiedosto menee Luokat kansioon, kun sellainen luodaan
 
 class Sprite {
-    constructor({position, imageSrc, frames = 1}) {
+    constructor({position, imageSrc, frames = 1, animations}) {
         this.position = position; // Kuvan ankkurisijainti
         this.image = new Image(); 
         this.image.onload = () => {
@@ -17,6 +17,15 @@ class Sprite {
         this.currentFrame = 0;
         this.elapsedFrames = 0;
         this.frameBuffer = 4; // Kuinka paljon aikaa kuvien vaihtumiseen käytetään
+        this.animations = animations
+
+        if (this.animations) {
+            for (let key in this.animations) {
+                const image = new Image()
+                image.src = this.animations[key].imageSrc
+                this.animations[key].image = image
+            }
+        }
     }
 
     // Piirtää kuvan näytölle, mikäli kuvaan viitattu tiedosto on ladattu

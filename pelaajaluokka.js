@@ -1,7 +1,7 @@
 // Luodaan pelaaja luokka, jossa annetaan ominaisuudet pelaajalle
 class Player extends Sprite {
-    constructor({collisionBlocks = [], imageSrc, frames = 1}) {
-        super({imageSrc, frames});
+    constructor({collisionBlocks = [], imageSrc, frames, animations}) {
+        super({imageSrc, frames, animations});
         this.position = {
             x: 200,
             y: 200
@@ -27,7 +27,10 @@ class Player extends Sprite {
 
     // Päivittää pelaajan sijaintia
     update() {
+
+        // Pitää pelaajan määritellyn alueen sisällä
         if (!this.height) return
+
         this.position.x += this.velocity.x
 
         this.checkForHorizontalCollisions();
@@ -76,6 +79,15 @@ class Player extends Sprite {
             }
         }
     }
+
+    switchSprite(nimi) {
+        if (this.image === this.animations[nimi].image) return
+        this.currentFrame = 0;
+        this.image = this.animations[nimi].image
+        this.frames = this.animations[nimi].frames
+        this.frameBuffer = this.animations[nimi].frameBuffer
+    }
+    
 
     // Lisää pelaajalle painovoimaa
     applyGravity() {
