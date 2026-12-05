@@ -64,7 +64,11 @@ function animate() {
     //c.fillStyle = "white";
     //c.fillRect(0, 0, canvas.width, canvas.height);
 
+    // Piirtää näytölle tason sekä palikoiden collisionit
     level1Background.draw();
+    collisionBlocks.forEach(CollisionBlock => {
+        CollisionBlock.draw();
+    })
 
     // Pelaajan nopeus
     player.velocity.x = 0
