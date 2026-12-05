@@ -52,6 +52,17 @@ const player = new Player({
     }
     })
 
+// Luodaan ovi
+const doors = [
+    new Sprite({
+        position: {
+            x: 0,
+            y: 0
+        },
+        imageSrc: "./Assets/doorOpen.png",
+    })
+]
+
 const maxJumps = 2
 
 const keys = {
@@ -94,6 +105,10 @@ function animate() {
     level1Background.draw();
     collisionBlocks.forEach(CollisionBlock => {
         CollisionBlock.draw();
+    })
+
+    doors.forEach((door) => {
+        door.draw()
     })
 
     // Pelaajan nopeus
