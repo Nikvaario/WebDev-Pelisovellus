@@ -27,11 +27,15 @@ class Player extends Sprite {
 
     // Päivittää pelaajan sijaintia
     update() {
+        if (!this.height) return
         this.position.x += this.velocity.x
 
         this.checkForHorizontalCollisions();
         this.applyGravity();
         this.checkForVerticalCollisions();
+
+        // Fixi: Päivittää pelaajan alareunaa
+        this.sides.bottom = this.position.y + this.height
 
         // pohjan päällä/yläpuolella
         if (this.sides.bottom + this.velocity.y < canvas.height) {
@@ -39,6 +43,7 @@ class Player extends Sprite {
             if (this.velocity.y > 15) this.velocity.y = 15
         } else {
         this.velocity.y = 0
+        this.position.y = canvas.height - this.height
         this.jumpCount = 0
         }
     }
@@ -89,6 +94,8 @@ class Player extends Sprite {
                     this.position.y = collisionBlock.position.y + collisionBlock.height + 0.01;
                     break;
                 } else if (this.velocity.y > 0) {
+                    this.velocity.y = 0;
+                    this.jumpCount = 0;
                     this.position.y = collisionBlock.position.y - this.height - 0.01;
                     break;
                 }
