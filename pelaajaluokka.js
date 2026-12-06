@@ -13,7 +13,7 @@ class Player extends Sprite {
         }
 
         this.sides = {
-            bottom: this.position.y + this.height
+            bottom: this.position.y
         }
 
         // Max hypyt ja hyppylaskuri, cravity määrittää hyppyä
