@@ -56,10 +56,14 @@ const player = new Player({
 const doors = [
     new Sprite({
         position: {
-            x: 0,
-            y: 0
+            x: 767,
+            y: 270,
         },
         imageSrc: "./Assets/doorOpen.png",
+        frames: 5,
+        frameBuffer: 5,
+        loop: false,
+        autoplay: false,
     })
 ]
 
@@ -71,6 +75,7 @@ const chest = new Chest({ x: 600, y: 324 })
 window.addEventListener('keydown', (event) => {
     if (event.key.toLowerCase() === 'e' && !event.repeat) {
         if (chest.near(player)) chest.open()
+            else if (doors.near(player)) doors.open_door()
     }
 })
 
