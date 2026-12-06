@@ -22,7 +22,7 @@ class Player extends Sprite {
         this.collisionBlocks = collisionBlocks;
 
         this.jumpCount = 0
-        this.maxJumps = 4
+        this.maxJumps = 200
 
     }
 
@@ -35,10 +35,19 @@ class Player extends Sprite {
         this.checkForHorizontalCollisions();
         this.applyGravity();
 
-        this.updateHitbox
+        this.updateHitbox();
 
-        
-            // pohjan päällä/yläpuolella
+        // tää näyttää sen hitboxin, voi poistaa ku on valmis.
+        //c.fillStyle = 'rgba(0,0,255,0.5)'
+        //c.fillRect(
+            //this.hitbox.position.x,
+            //this.hitbox.position.y,
+            //this.hitbox.width,
+            //this.hitbox.height
+        //)
+        this.checkForVerticalCollisions();
+
+                    // pohjan päällä/yläpuolella
         if (this.sides.bottom + this.velocity.y < canvas.height) {
             // velocity hyppyihin
             if (this.velocity.y > 15) this.velocity.y = 15
@@ -46,16 +55,6 @@ class Player extends Sprite {
         this.velocity.y = 0
         this.jumpCount = 0
         }
-
-        // tää näyttää sen hitboxin, voi poistaa ku on valmis.
-        c.fillStyle = 'rgba(0,0,255,0.5)'
-        c.fillRect(
-            this.hitbox.position.x,
-            this.hitbox.position.y,
-            this.hitbox.width,
-            this.hitbox.height
-        )
-        this.checkForVerticalCollisions();
 
 
     };   
@@ -69,7 +68,7 @@ class Player extends Sprite {
             width: 50,
             height: 53,
         }  
-    } 
+    }
 
     // Tarkasta vaakasuorat collisionit
     checkForHorizontalCollisions() {
@@ -81,7 +80,7 @@ class Player extends Sprite {
                 this.hitbox.position.x + this.hitbox.width >= collisionBlock.position.x &&
                 this.hitbox.position.y + this.hitbox.height >= collisionBlock.position.y &&
                 this.hitbox.position.y <= collisionBlock.position.y + collisionBlock.height
-            ) { 
+            ) {
                 if (this.velocity.x < -0) {
                     const offset = this.hitbox.position.x - this.position.x;
                     this.position.x = collisionBlock.position.x + collisionBlock.width - offset + 0.01;
