@@ -1,6 +1,6 @@
 // Luodaan pelaaja luokka, jossa annetaan ominaisuudet pelaajalle
 class Player extends Sprite {
-    constructor({collisionBlocks = [], imageSrc, frames, animations}) {
+    constructor({collisionBlocks = [], imageSrc, frames = 1, animations}) {
         super({imageSrc, frames, animations});
         this.position = {
             x: 200,
@@ -23,6 +23,7 @@ class Player extends Sprite {
 
         this.jumpCount = 0
         this.maxJumps = 4
+        this.lastDirection = 'right'
     }
 
     // Päivittää pelaajan sijaintia

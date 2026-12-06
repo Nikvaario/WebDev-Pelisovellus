@@ -63,6 +63,62 @@ const doors = [
     })
 ]
 
+// Luodaan arkku 
+const chest = new Chest({ x: 600, y: 324 })
+
+// Paina e
+
+window.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() === 'e' && !event.repeat) {
+        if (chest.near(player)) chest.open()
+    }
+})
+
+const health = [
+    new Hearts({
+        x: 20,
+        y: 20,
+        width: 32,
+        height: 32,
+        imageSrc: './Assets/hearts.png',
+        spriteCropbox: {
+            x: 0,
+            y: 0,
+            width: 21,
+            height: 18,
+            frames: 6,
+        },
+    }),
+    new Hearts({
+        x: 55,
+        y: 20,
+        width: 32,
+        height: 32,
+        imageSrc: './Assets/hearts.png',
+        spriteCropbox: {
+            x: 0,
+            y: 0,
+            width: 21,
+            height: 18,
+            frames: 6,
+        },
+    }),
+    new Hearts({
+        x: 90,
+        y: 20,
+        width: 32,
+        height: 32,
+        imageSrc: './Assets/hearts.png',
+        spriteCropbox: {
+            x: 0,
+            y: 0,
+            width: 21,
+            height: 18,
+            frames: 6,
+        },
+    })
+]
+
 const maxJumps = 2
 
 const keys = {
@@ -101,17 +157,7 @@ function animate() {
     //c.fillStyle = "white";
     //c.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Piirtää näytölle tason sekä palikoiden collisionit
-    level1Background.draw();
-    collisionBlocks.forEach(CollisionBlock => {
-        CollisionBlock.draw();
-    })
-
-    doors.forEach((door) => {
-        door.draw()
-    })
-
-    // Pelaajan nopeus
+    // Pelaajan nopeus ja animaatio
     player.velocity.x = 0
     if (keys.d.pressed) {
         player.switchSprite('runRight')
@@ -137,10 +183,36 @@ function animate() {
     c.save()
     c.translate(-camera.x, 0)
 
-    level1Background.draw()
+    // Piirtää näytölle tason sekä palikoiden collisionit
+    level1Background.draw();
+    collisionBlocks.forEach(CollisionBlock => {
+        CollisionBlock.draw();
+    })
+    doors.forEach((door) => {
+        door.draw()
+    })
+    chest.draw(c)
     player.draw()
-
     c.restore()
+    
+    health.forEach((heart, i) => {
+        heart.depleted = i >= state.lives
+        heart.draw(c)
+    })
+
+    if (!chest.opened && chest.near(player)) {
+        c.fillStyle = 'white'
+        c.strokeStyle = 'black'
+        c.lineWidth = 4
+        c.font = '20px sans-serif'
+        c.textAlign = 'center'
+
+        const textX = chest.x + chest.width / 2 - camera.x
+        const textY = chest.y - 15
+
+        c.strokeText('Paina E', textX, textY)
+        c.fillText('Paina E', textX, textY)
+    }
 }
 
 animate()

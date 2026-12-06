@@ -1,23 +1,38 @@
+function loadImage(src) {
+    const img = new Image();
+    img.src = src;
+    return img;
+}
+
+function isReady(img) {
+    return img.complete && img.naturalWidth > 0;
+}
+
+// Elämien määrä
 const lives = 3;
+const maxLives = 3;
 const state = {
     lives: lives,
     coins: 0
 };
 
+const chestMessage = { image: null, timer: 0 };
 
 // Palkinnot arkusta
-
 const rewards = [
     {
         // +1 elämä
-        apply: () => { state.lives += 1; }
+        image: loadImage('./Assets/chests/chestOpenHeart.png'),
+        apply: () => { state.lives = Math.min(state.lives + 1, maxLives); }
     },
     {
         // -1 elämä
-        apply: () => { state.lives -= 1; }
+        image: loadImage('./Assets/chests/chestOpenLost.png'),
+        apply: () => { state.lives = Math.max(state.lives -1, 0); }
     },
     {
         // 100 kolikkoa
+        image: loadImage('./Assets/chests/chestOpenCoins.png'),
         apply: () => { state.coins += 100; }
     }
 ]
@@ -27,5 +42,40 @@ function openChest() {
 
     reward.apply();
 
+    chestMessage.image = reward.image;
+    chestMessage.timer = 120; 
 }
 
+class Chest {
+    constructor({ x, y, width = 64, height = 48 }) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.opened = false;
+        this.imageClosed = loadImage('./Assets/chests/chestClosed.png');
+    }
+
+    near(player) {
+        const margin = 20;
+        return (
+            player.position.x + player.width > this.x - margin &&
+            player.position.x < this.x + this.width + margin &&
+            player.position.y + player.height > this.y - margin &&
+            player.position.y < this.y + this.height + margin
+        );
+    }
+
+    open() {
+        if (this.opened) return;
+        this.opened = true;
+        openChest();
+        this.imageOpen = chestMessage.image;
+    }
+
+    draw(c) {
+        const img = this.opened ? this.imageOpen : this.imageClosed;
+        if (!isReady(img)) return;
+        c.drawImage(img, this.x, this.y, this.width, this.height);
+    }
+}
