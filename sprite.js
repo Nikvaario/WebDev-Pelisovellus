@@ -59,7 +59,7 @@ class Sprite {
     }
 
     play() {
-        this.autoplay = true
+        this.autoplay = true // kuvan vaihto totetutetaan
     }
 
     // Suorittaa spriten animaatiota

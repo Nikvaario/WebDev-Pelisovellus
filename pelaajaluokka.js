@@ -1,7 +1,7 @@
 // Luodaan pelaaja luokka, jossa annetaan ominaisuudet pelaajalle
 class Player extends Sprite {
-    constructor({collisionBlocks = [], imageSrc, frames = 1, animations}) {
-        super({imageSrc, frames, animations});
+    constructor({collisionBlocks = [], imageSrc, frames = 1, animations, loop}) {
+        super({imageSrc, frames, animations, loop});
         this.position = {
             x: 200,
             y: 200
@@ -52,6 +52,24 @@ class Player extends Sprite {
         }
     }
 
+    handleInput(keys){// Pelaajan nopeus ja animaatio
+        if (this.preventInput)
+            return;
+        this.velocity.x = 0
+        if (keys.d.pressed) {
+            this.switchSprite('runRight')
+            this.velocity.x = 5
+            this.lastDirection = 'right'
+        } else if (keys.a.pressed) {
+            this.switchSprite('runLeft')
+            this.velocity.x = -5
+            this.lastDirection = 'left'
+        } else {
+            if (this.lastDirection === 'left') this.switchSprite('idleLeft')
+        else this.switchSprite('idleRight')
+        }
+    }
+
     checkCollisions(collisionBlock) {
         let collision = false;
         if (this.position.x <= collisionBlock.position.x + collisionBlock.width &&
@@ -87,6 +105,7 @@ class Player extends Sprite {
         this.image = this.animations[nimi].image
         this.frames = this.animations[nimi].frames
         this.frameBuffer = this.animations[nimi].frameBuffer
+        this.loop = this.animations[nimi].loop
     }
     
 

@@ -49,6 +49,12 @@ const player = new Player({
             loop: true,
             imageSrc: "./Assets/king/runLeft.png",
         },
+        enterDoor: {
+            frames: 8,
+            frameBuffer: 10,
+            loop: false,
+            imageSrc: "./Assets/king/enterDoor.png",
+        },
     }
     })
 
@@ -66,18 +72,40 @@ const doors = [
         autoplay: false,
     })
 ]
+// ovi auki funktio, joka tarkistaa onko pelaaja lähellä ovea, jos on ovi aukeaa.
+function open_door() {
+    for (let i = 0; i < doors.length; i++) {
+        const door = doors[i]
+
+        if (
+          player.hitbox.position.x + player.hitbox.width <=
+            door.position.x + door.width &&
+          player.hitbox.position.x >= door.position.x &&
+          player.hitbox.position.y + player.hitbox.height >= door.position.y &&
+          player.hitbox.position.y <= door.position.y + door.height
+        ) {
+          player.velocity.x = 0
+          player.velocity.y = 0
+          player.preventInput = true
+          player.switchSprite('enterDoor')
+          door.play()
+          return
+        }
+    }
+}
 
 // Luodaan arkku 
 const chest = new Chest({ x: 600, y: 324 })
 
 // Paina e
-
 window.addEventListener('keydown', (event) => {
     if (event.key.toLowerCase() === 'e' && !event.repeat) {
-        if (chest.near(player)) chest.open()
-            else if (doors.near(player)) doors.open_door()
+        if (chest.near(player)) chest.open();
     }
-})
+    else {
+        open_door();
+    }
+});
 
 const health = [
     new Hearts({
@@ -162,20 +190,7 @@ function animate() {
     //c.fillStyle = "white";
     //c.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Pelaajan nopeus ja animaatio
-    player.velocity.x = 0
-    if (keys.d.pressed) {
-        player.switchSprite('runRight')
-        player.velocity.x = 5
-        player.lastDirection = 'right'
-    } else if (keys.a.pressed) {
-        player.switchSprite('runLeft')
-        player.velocity.x = -5
-        player.lastDirection = 'left'
-    } else {
-        if (player.lastDirection === 'left') player.switchSprite('idleLeft')
-    else player.switchSprite('idleRight')
-    }
+    player.handleInput(keys)
 
     // kutsuu metodia, joka löytyy pelaajaluokasta
     player.update()
