@@ -22,17 +22,17 @@ const chestMessage = { image: null, timer: 0 };
 const rewards = [
     {
         // +1 elämä
-        image: loadImage('./Assets/chests/chestOpenHeart.png'),
+        image: loadImage('../Assets/chests/chestOpenHeart.png'),
         apply: () => { state.lives = Math.min(state.lives + 1, maxLives); }
     },
     {
         // -1 elämä
-        image: loadImage('./Assets/chests/chestOpenLost.png'),
+        image: loadImage('../Assets/chests/chestOpenLost.png'),
         apply: () => { state.lives = Math.max(state.lives -1, 0); }
     },
     {
         // 100 kolikkoa
-        image: loadImage('./Assets/chests/chestOpenCoins.png'),
+        image: loadImage('../Assets/chests/chestOpenCoins.png'),
         apply: () => { state.coins += 100; }
     }
 ]
@@ -53,7 +53,7 @@ class Chest {
         this.width = width;
         this.height = height;
         this.opened = false;
-        this.imageClosed = loadImage('./Assets/chests/chestClosed.png');
+        this.imageClosed = loadImage('../Assets/chests/chestClosed.png');
     }
 
     near(player) {

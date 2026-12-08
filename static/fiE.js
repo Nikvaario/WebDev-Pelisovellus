@@ -17,44 +17,44 @@ const level1Background = new Sprite({
         x: 0,
         y: 0
     },
-    imageSrc: './Assets/backgroundLevel1.png'
+    imageSrc: '../Assets/backgrounds/backgroundLevel1.png'
 })
 
 //Luodaan uusi pelaaja
 const player = new Player({
     collisionBlocks,
-    imageSrc: "./Assets/king/idle.png",
+    imageSrc: "../Assets/king/idle.png",
     frames: 11,
     animations: {
         idleRight: {
             frames: 11,
             frameBuffer: 10,
             loop: true,
-            imageSrc: "./Assets/king/idle.png",
+            imageSrc: "../Assets/king/idle.png",
         },
         idleLeft: {
             frames: 11,
             frameBuffer: 10,
             loop: true,
-            imageSrc: "./Assets/king/idleLeft.png",
+            imageSrc: "../Assets/king/idleLeft.png",
         },
         runRight: {
             frames: 8,
             frameBuffer: 10,
             loop: true,
-            imageSrc: "./Assets/king/runRight.png",
+            imageSrc: "../Assets/king/runRight.png",
         },
         runLeft: {
             frames: 8,
             frameBuffer: 10,
             loop: true,
-            imageSrc: "./Assets/king/runLeft.png",
+            imageSrc: "../Assets/king/runLeft.png",
         },
         enterDoor: {
             frames: 8,
             frameBuffer: 10,
             loop: false,
-            imageSrc: "./Assets/king/enterDoor.png",
+            imageSrc: "../Assets/king/enterDoor.png",
         },
     }
     })
@@ -66,7 +66,7 @@ const doors = [
             x: 767,
             y: 270,
         },
-        imageSrc: "./Assets/doorOpen.png",
+        imageSrc: "../Assets/doorOpen.png",
         frames: 5,
         frameBuffer: 5,
         loop: false,
@@ -89,7 +89,7 @@ const health = [
         y: 20,
         width: 32,
         height: 32,
-        imageSrc: './Assets/hearts.png',
+        imageSrc: '../Assets/hearts.png',
         spriteCropbox: {
             x: 0,
             y: 0,
@@ -103,7 +103,7 @@ const health = [
         y: 20,
         width: 32,
         height: 32,
-        imageSrc: './Assets/hearts.png',
+        imageSrc: '../Assets/hearts.png',
         spriteCropbox: {
             x: 0,
             y: 0,
@@ -117,7 +117,7 @@ const health = [
         y: 20,
         width: 32,
         height: 32,
-        imageSrc: './Assets/hearts.png',
+        imageSrc: '../Assets/hearts.png',
         spriteCropbox: {
             x: 0,
             y: 0,
