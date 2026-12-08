@@ -7,22 +7,14 @@ const tileSize = 100;
 canvas.width = tileSize * 16;
 canvas.height = tileSize * 9
 
-const collisionData = collisionsExampleLevel1.parse2D(); 
-
-// Luo pelin tason palikoille collisionit 2D datasta
-const collisionBlocks = collisionData.createObjectsFrom2D();
-
-const level1Background = new Sprite({
-    position: {
-        x: 0,
-        y: 0
-    },
-    imageSrc: '../Assets/backgrounds/backgroundLevel1.png'
-})
+// Yksittäisen maailman muuttujat
+let collisionData
+let collisionBlocks
+let background
+let doors
 
 //Luodaan uusi pelaaja
 const player = new Player({
-    collisionBlocks,
     imageSrc: "../Assets/king/idle.png",
     frames: 11,
     animations: {
@@ -57,24 +49,96 @@ const player = new Player({
             imageSrc: "../Assets/king/enterDoor.png",
             onComplete: () => {
                 console.log("Suoritettu");
+                overlay.opacity = 1;
+                level++;
+                levels[level].init();
+                player.switchSprite('idleRight');
+                overlay.opacity = 0;
+                player.preventInput = false;
             },
         },
     }
-    })
+})
 
-// Luodaan ovi
-const doors = [
-    new Sprite({
-        position: {
-            x: 767,
-            y: 270,
-        },
-        imageSrc: "../Assets/doorOpen.png",
-        frames: 5,
-        frameBuffer: 5,
-        loop: false,
-        autoplay: false,
-    })]
+let level = 1
+let levels = {
+    1: {
+        init: () => {
+            // Luo pelin tason palikoille collisionit 2D datasta
+            collisionData = collisionsExampleLevel1.parse2D(); 
+            collisionBlocks = collisionData.createObjectsFrom2D();
+
+            // Alustetaan pelaaja
+            player.collisionBlocks = collisionBlocks;
+
+            if (player.currentAnimation){
+                player.currentAnimation.isActive = false;
+            }
+
+            // Luodaan tausta
+            background = new Sprite({
+                position: {
+                    x: 0,
+                    y: 0
+                },
+                imageSrc: '../Assets/backgrounds/backgroundLevel1.png'
+            })
+
+            // Luodaan ovi
+            doors = [
+                new Sprite({
+                position: {
+                    x: 767,
+                    y: 270,
+                },
+                imageSrc: "../Assets/doorOpen.png",
+                frames: 5,
+                frameBuffer: 5,
+                loop: false,
+                autoplay: false,
+            })]
+        }
+    },
+    2: {
+        init: () => {
+            // Luo pelin tason palikoille collisionit 2D datasta
+            collisionData = collisionsExampleLevel2.parse2D(); 
+            collisionBlocks = collisionData.createObjectsFrom2D();
+
+            // Alustetaan pelaaja
+            player.collisionBlocks = collisionBlocks;
+            player.position.x = 96
+            player.position.y = 140
+
+            if (player.currentAnimation){
+                player.currentAnimation.isActive = false;
+            }
+
+            // Luodaan tausta
+            background = new Sprite({
+                position: {
+                    x: 0,
+                    y: 0
+                },
+                imageSrc: '../Assets/backgrounds/backgroundLevel2.png'
+            })
+
+            // Luodaan ovi
+            doors = [
+                new Sprite({
+                position: {
+                    x: 772,
+                    y: 336,
+                },
+                imageSrc: "../Assets/doorOpen.png",
+                frames: 5,
+                frameBuffer: 5,
+                loop: false,
+                autoplay: false,
+            })]
+        }
+    },
+}
 
 // Luodaan arkku 
 const chest = new Chest({ x: 600, y: 324 })
@@ -162,6 +226,10 @@ function updateCamera() {
     camera.x = Math.max(0, Math.min(camera.x, levelWidth -canvas.width))
 }
 
+const overlay = {
+    opacity: 0,
+}
+
 //animaatio looppi
 //let bottom = y + 100;
 function animate() {
@@ -170,7 +238,7 @@ function animate() {
     //c.fillRect(0, 0, canvas.width, canvas.height);
     
     // Piirtää näytölle tason sekä palikoiden collisionit
-    level1Background.draw();
+    background.draw();
     collisionBlocks.forEach(CollisionBlock => {
         CollisionBlock.draw();
     })
@@ -194,7 +262,7 @@ function animate() {
     c.translate(-camera.x, 0)
 
     // Piirtää näytölle tason sekä palikoiden collisionit
-    level1Background.draw();
+    background.draw();
     collisionBlocks.forEach(CollisionBlock => {
         CollisionBlock.draw();
     })
@@ -223,6 +291,13 @@ function animate() {
         c.strokeText('Paina E', textX, textY)
         c.fillText('Paina E', textX, textY)
     }
+
+    c.save();
+    c.globalAlpha = overlay.opacity;
+    c.fillStyle = 'black';
+    c.fillRect(0, 0, canvas.width, canvas.height);
+    c.restore();
 }
 
+levels[level].init();
 animate()
