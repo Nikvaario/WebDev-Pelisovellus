@@ -12,6 +12,7 @@ let collisionData
 let collisionBlocks
 let background
 let doors
+let chest
 
 //Luodaan uusi pelaaja
 const player = new Player({
@@ -97,6 +98,9 @@ let levels = {
                 loop: false,
                 autoplay: false,
             })]
+
+            // Luodaan arkku 
+            chest = new Chest({ x: 600, y: 324 })
         }
     },
     2: {
@@ -136,12 +140,12 @@ let levels = {
                 loop: false,
                 autoplay: false,
             })]
+
+            // Luodaan arkku
+            chest = new Chest({ x: 600, y: 324 })
         }
     },
 }
-
-// Luodaan arkku 
-const chest = new Chest({ x: 600, y: 324 })
 
 // Paina e
 window.addEventListener('keydown', (event) => {
