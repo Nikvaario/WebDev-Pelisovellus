@@ -50,6 +50,12 @@ const player = new Player({
             loop: true,
             imageSrc: "./Assets/king/runLeft.png",
         },
+        enterDoor: {
+            frames: 8,
+            frameBuffer: 10,
+            loop: false,
+            imageSrc: "./Assets/king/enterDoor.png",
+        },
     }
     })
 
@@ -57,10 +63,93 @@ const player = new Player({
 const doors = [
     new Sprite({
         position: {
-            x: 0,
-            y: 0
+            x: 767,
+            y: 270,
         },
         imageSrc: "./Assets/doorOpen.png",
+        frames: 5,
+        frameBuffer: 5,
+        loop: false,
+        autoplay: false,
+    })
+]
+// ovi auki funktio, joka tarkistaa onko pelaaja lähellä ovea, jos on ovi aukeaa.
+function open_door() {
+    for (let i = 0; i < doors.length; i++) {
+        const door = doors[i]
+
+        if (
+          player.hitbox.position.x + player.hitbox.width <=
+            door.position.x + door.width &&
+          player.hitbox.position.x >= door.position.x &&
+          player.hitbox.position.y + player.hitbox.height >= door.position.y &&
+          player.hitbox.position.y <= door.position.y + door.height
+        ) {
+          player.velocity.x = 0
+          player.velocity.y = 0
+          player.preventInput = true
+          player.switchSprite('enterDoor')
+          door.play()
+          return
+        }
+    }
+}
+
+// Luodaan arkku 
+const chest = new Chest({ x: 600, y: 324 })
+
+// Paina e
+window.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() === 'e' && !event.repeat) {
+        if (chest.near(player)) chest.open();
+    }
+    else {
+        open_door();
+    }
+});
+
+const health = [
+    new Hearts({
+        x: 20,
+        y: 20,
+        width: 32,
+        height: 32,
+        imageSrc: './Assets/hearts.png',
+        spriteCropbox: {
+            x: 0,
+            y: 0,
+            width: 21,
+            height: 18,
+            frames: 6,
+        },
+    }),
+    new Hearts({
+        x: 55,
+        y: 20,
+        width: 32,
+        height: 32,
+        imageSrc: './Assets/hearts.png',
+        spriteCropbox: {
+            x: 0,
+            y: 0,
+            width: 21,
+            height: 18,
+            frames: 6,
+        },
+    }),
+    new Hearts({
+        x: 90,
+        y: 20,
+        width: 32,
+        height: 32,
+        imageSrc: './Assets/hearts.png',
+        spriteCropbox: {
+            x: 0,
+            y: 0,
+            width: 21,
+            height: 18,
+            frames: 6,
+        },
     })
 ]
 
@@ -138,10 +227,36 @@ function animate() {
     c.save()
     c.translate(-camera.x, 0)
 
-    level1Background.draw()
+    // Piirtää näytölle tason sekä palikoiden collisionit
+    level1Background.draw();
+    collisionBlocks.forEach(CollisionBlock => {
+        CollisionBlock.draw();
+    })
+    doors.forEach((door) => {
+        door.draw()
+    })
+    chest.draw(c)
     player.draw()
-
     c.restore()
+    
+    health.forEach((heart, i) => {
+        heart.depleted = i >= state.lives
+        heart.draw(c)
+    })
+
+    if (!chest.opened && chest.near(player)) {
+        c.fillStyle = 'white'
+        c.strokeStyle = 'black'
+        c.lineWidth = 4
+        c.font = '20px sans-serif'
+        c.textAlign = 'center'
+
+        const textX = chest.x + chest.width / 2 - camera.x
+        const textY = chest.y - 15
+
+        c.strokeText('Paina E', textX, textY)
+        c.fillText('Paina E', textX, textY)
+    }
 }
 
 animate()
