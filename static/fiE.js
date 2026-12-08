@@ -55,6 +55,9 @@ const player = new Player({
             frameBuffer: 10,
             loop: false,
             imageSrc: "../Assets/king/enterDoor.png",
+            onComplete: () => {
+                console.log("Suoritettu");
+            },
         },
     }
     })
@@ -177,21 +180,7 @@ function animate() {
     })
 
     // Pelaajan nopeus
-    if (player.preventInput)
-        return
-    player.velocity.x = 0
-    if (keys.d.pressed) {
-        player.switchSprite('runRight')
-        player.velocity.x = 5
-        player.lastDirection = 'right'
-    } else if (keys.a.pressed) {
-        player.switchSprite('runLeft')
-        player.velocity.x = -5
-        player.lastDirection = 'left'
-    } else {
-        if (player.lastDirection === 'left') player.switchSprite('idleLeft')
-    else player.switchSprite('idleRight')
-    }
+    player.handleInput(keys);
 
     // kutsuu metodia, joka löytyy pelaajaluokasta
     player.update()
