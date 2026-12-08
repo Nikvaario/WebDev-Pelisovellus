@@ -1,5 +1,3 @@
-// TODO: Tämä tiedosto menee Luokat kansioon, kun sellainen luodaan
-
 class Sprite {
     constructor({position, imageSrc, frames = 1, animations, frameBuffer = 4, loop = true, autoplay = true,}) {
         this.position = position; // Kuvan ankkurisijainti
