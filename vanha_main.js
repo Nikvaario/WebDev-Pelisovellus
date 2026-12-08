@@ -39,8 +39,9 @@ const keys = {
         pressed: false
     },
 }
-
+console.log("A: ennen kolikkoa");
 const coin = new Kolikko();
+console.log("B: kolikon jälkeen");
 
 //animaatio looppi
 //let bottom = y + 100;

@@ -6,17 +6,30 @@ class Sprite {
             this.loaded = true;
             this.width = this.image.width / frames;
             this.height = this.image.height;
-        }  
+        } 
+        
+        // jos yksittäisiä kuvatiedostoja, tässä luodaan taulukko mihin ne lisätään ja niiden koko.
         this.images = [];
+        this.width = 20;
+        this.height = 20;
+        this.loadedImages = 0;
 
+        // Tarkistaa onko kuvatiedosto taulukko ja käy läpi taulukon kuvat.
         if (Array.isArray(imageSrc)) {
-            for (const src of imageSrc) {
+            this.loaded = false;
+            for (let i = 0; i < imageSrc.length; i++) {
                 const image = new Image();
 
-                this.loaded = false;
-
-                image.src = src;
                 this.images.push(image);
+
+                image.onload = () => {
+                    this.loadedImages++;
+
+                    if (this.loadedImages === imageSrc.length) {
+                        this.loaded = true;
+                    }
+                };
+                image.src = imageSrc[i];
             }
         } else {
         this.image.src = imageSrc; // Kuvatiedosto
@@ -24,7 +37,7 @@ class Sprite {
         }
 
         // Animaation muuttujat
-        this.frames = frames; // Kuinka monta kuvaa animaatiossa on
+        this.frames = Array.isArray(imageSrc) ? imageSrc.length : frames; // Kuinka monta kuvaa animaatiossa on
         this.currentFrame = 0;
         this.elapsedFrames = 0;
         this.frameBuffer = frameBuffer; // Kuinka paljon aikaa kuvien vaihtumiseen käytetään
@@ -46,15 +59,21 @@ class Sprite {
         if (!this.loaded) return
         const cropBox = {
             position: {
-                x: this.width * this.currentFrame,
+                x: this.images.length > 0 ? 0 : this.width * this.currentFrame,
                 y: 0,
             },
             width: this.width,
             height: this.height,
         }
 
+        let currentImage = this.image;
+
+        if (this.images.length > 0) {
+            currentImage = this.images[this.currentFrame];
+        }
         c.drawImage(
-            this.image, 
+            //this.image,
+            currentImage, 
             cropBox.position.x,
             cropBox.position.y,
             cropBox.width,
