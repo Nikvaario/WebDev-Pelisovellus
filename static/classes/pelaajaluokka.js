@@ -22,7 +22,7 @@ class Player extends Sprite {
         this.collisionBlocks = collisionBlocks;
 
         this.jumpCount = 0
-        this.maxJumps = 4
+        this.maxJumps = 2
         this.lastDirection = 'right'
     }
 
