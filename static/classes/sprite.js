@@ -1,5 +1,16 @@
 class Sprite {
-    constructor({position, imageSrc, frames = 1, animations, frameBuffer = 4, loop = true, autoplay = true,}) {
+    constructor({
+        position, 
+        imageSrc, 
+        frames = 1, 
+        animations, 
+        frameBuffer = 4, 
+        loop = true, 
+        autoplay = true, 
+        hitbox = {x: 0, y: 0, width: 0, height: 0,}
+        }
+    ) 
+    {
         this.position = position; // Kuvan ankkurisijainti
         this.image = new Image(); 
         this.image.onload = () => {
@@ -44,6 +55,8 @@ class Sprite {
         this.animations = animations
         this.loop = loop
         this.autoplay = autoplay
+        this.hitbox = hitbox
+        this.animationFinished = false;
 
         if (this.animations) {
             for (let key in this.animations) {
@@ -101,6 +114,10 @@ class Sprite {
         if (this.elapsedFrames % this.frameBuffer === 0) {
             if (this.currentFrame < this.frames - 1) this.currentFrame++;
             else if(this.loop) this.currentFrame = 0;
+        }
+        else if (this.collecting) {
+            this.animationFinished = true;
+            this.autoplay = false;
         }
     }
 }

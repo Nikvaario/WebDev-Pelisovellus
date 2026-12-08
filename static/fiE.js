@@ -1,5 +1,4 @@
 // Draws a 16:9 ratio canvas to screen based on the size of a single tile
-console.log("JavaScript-tiedosto käynnistyi");
 const canvas = document.querySelector("canvas");
 const c = canvas.getContext("2d");
 // ikkunakoko
@@ -56,7 +55,7 @@ const player = new Player({
             frameBuffer: 10,
             loop: false,
             imageSrc: "../Assets/king/enterDoor.png",
-        },
+        }
     }
     })
 
@@ -77,9 +76,10 @@ const doors = [
 // Luodaan arkku 
 const chest = new Chest({ x: 600, y: 324 })
 
-console.log("A: ennen kolikkoa");
+// Luodaan kolikko
 const coin = new Kolikko();
-console.log("B: kolikon jälkeen");
+console.log(!!coin.hitbox);
+player.coin = coin;
 
 // Paina e
 window.addEventListener('keydown', (event) => {
@@ -221,7 +221,9 @@ function animate() {
     player.draw()
     c.restore()
 
+    //coin.update()
     coin.sprite.draw()
+    coin.update()
     
     health.forEach((heart, i) => {
         heart.depleted = i >= state.lives
