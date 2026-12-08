@@ -1,9 +1,7 @@
 import json
 from flask import Flask, request, render_template
-from flask_cors import CORS
 
 app = Flask(__name__, template_folder="templates")
-CORS(app)
 
 @app.route("/")
 def loadHTML():
