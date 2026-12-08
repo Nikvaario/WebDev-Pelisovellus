@@ -71,29 +71,7 @@ const doors = [
         frameBuffer: 5,
         loop: false,
         autoplay: false,
-    })
-]
-// ovi auki funktio, joka tarkistaa onko pelaaja lähellä ovea, jos on ovi aukeaa.
-function open_door() {
-    for (let i = 0; i < doors.length; i++) {
-        const door = doors[i]
-
-        if (
-          player.hitbox.position.x + player.hitbox.width <=
-            door.position.x + door.width &&
-          player.hitbox.position.x >= door.position.x &&
-          player.hitbox.position.y + player.hitbox.height >= door.position.y &&
-          player.hitbox.position.y <= door.position.y + door.height
-        ) {
-          player.velocity.x = 0
-          player.velocity.y = 0
-          player.preventInput = true
-          player.switchSprite('enterDoor')
-          door.play()
-          return
-        }
-    }
-}
+    })]
 
 // Luodaan arkku 
 const chest = new Chest({ x: 600, y: 324 })
@@ -102,9 +80,6 @@ const chest = new Chest({ x: 600, y: 324 })
 window.addEventListener('keydown', (event) => {
     if (event.key.toLowerCase() === 'e' && !event.repeat) {
         if (chest.near(player)) chest.open();
-    }
-    else {
-        open_door();
     }
 });
 
