@@ -9,8 +9,21 @@ class Sprite {
             this.width = this.image.width / frames;
             this.height = this.image.height;
         }  
+        this.images = [];
+
+        if (Array.isArray(imageSrc)) {
+            for (const src of imageSrc) {
+                const image = new Image();
+
+                this.loaded = false;
+
+                image.src = src;
+                this.images.push(image);
+            }
+        } else {
         this.image.src = imageSrc; // Kuvatiedosto
         this.loaded = false;
+        }
 
         // Animaation muuttujat
         this.frames = frames; // Kuinka monta kuvaa animaatiossa on

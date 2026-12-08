@@ -7,7 +7,15 @@ class Kolikko {
 
         this.sprite = new Sprite({
             position: this.position,
-            imageSrc: './kolikko-edestä.png'
+            imageSource: [
+                './kolikko/kolikko-edestä.png',
+                './kolikko/kolikko-vähänsivulta2.png',
+                './kolikko/kolikko-sivulta.png',
+                './kolikko/kolikko-takaa.png',
+                './kolikko/kolikko-sivulta2.png',
+                './kolikko/kolikko-vähänsivulta.png',
+            ]
+
 
             
         })
