@@ -1,19 +1,25 @@
 import json
-from flask import Flask, request
+from flask import Flask, request, render_template
+from flask_cors import CORS
 
-app = Flask(__name__)
-@app.route('/data')
-def load_data():
+app = Flask(__name__, template_folder="templates")
+CORS(app)
+
+@app.route("/")
+def loadHTML():
+    return render_template("index.html")
+
+@app.route('/process', methods=['POST'])
+def process():
     try:
-        args = request.args
-        name = args.get("name")
-        stage = int(args.get("stage"))
-        coins = int(args.get("coins"))
+        data = request.get_json()
+        print(data)
 
         save_data =  { 
-            "name": name,
-            "stage": stage,
-            "coins": coins,
+            "name": data["name"],
+            "stage": data["stage"],
+            "coins": data["coins"],
+            "health": data["health"],
         }
 
         response = save_player_data(save_data)
@@ -43,4 +49,4 @@ def save_player_data(data):
                 "status": 500, }
     
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=3000, use_reloader=True)
+    app.run(debug=True)

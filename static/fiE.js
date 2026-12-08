@@ -101,7 +101,11 @@ const chest = new Chest({ x: 600, y: 324 })
 // Paina e
 window.addEventListener('keydown', (event) => {
     if (event.key.toLowerCase() === 'e' && !event.repeat) {
-        if (chest.near(player)) chest.open();
+        if (chest.near(player)) {
+            chest.open();
+
+            sendData("Robert", 2, 10, 3);
+        }
     }
     else {
         open_door();
