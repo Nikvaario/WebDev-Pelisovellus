@@ -37,7 +37,7 @@ class Player extends Sprite {
 
         this.updateHitbox();
 
-        // tää näyttää sen hitboxin, voi poistaa ku on valmis.
+        //tää näyttää sen hitboxin, voi poistaa ku on valmis.
         //c.fillStyle = 'rgba(0,0,255,0.5)'
         //c.fillRect(
             //this.hitbox.position.x,
