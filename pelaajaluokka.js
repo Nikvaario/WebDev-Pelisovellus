@@ -1,8 +1,7 @@
 // Luodaan pelaaja luokka, jossa annetaan ominaisuudet pelaajalle
-class Player {
-    constructor({
-        collisionBlocks = []
-    }) {
+class Player extends Sprite {
+    constructor({collisionBlocks = [], imageSrc, frames, animations}) {
+        super({imageSrc, frames, animations});
         this.position = {
             x: 200,
             y: 200
@@ -13,11 +12,10 @@ class Player {
             y: 0,
         }
 
-        this.width = 25;
-        this.height = 25;
         this.sides = {
-            bottom: this.position.y + this.height
+            bottom: this.position.y
         }
+
         // Max hypyt ja hyppylaskuri, cravity määrittää hyppyä
         this.cravity = 0.5
 
@@ -26,18 +24,21 @@ class Player {
         this.jumpCount = 0
         this.maxJumps = 2
     }
-    // metodi jolla luodaan pelaajan ulkonäkö
-    draw() {
-        c.fillStyle = 'red';
-        c.fillRect(this.position.x, this.position.y, this.width, this.height);
-    }
-// Päivittää pelaajan sijaintia
+
+    // Päivittää pelaajan sijaintia
     update() {
+
+        // Pitää pelaajan määritellyn alueen sisällä
+        if (!this.height) return
+
         this.position.x += this.velocity.x
 
         this.checkForHorizontalCollisions();
         this.applyGravity();
         this.checkForVerticalCollisions();
+
+        // Fixi: Päivittää pelaajan alareunaa
+        this.sides.bottom = this.position.y + this.height
 
         // pohjan päällä/yläpuolella
         if (this.sides.bottom + this.velocity.y < canvas.height) {
@@ -45,6 +46,7 @@ class Player {
             if (this.velocity.y > 15) this.velocity.y = 15
         } else {
         this.velocity.y = 0
+        this.position.y = canvas.height - this.height
         this.jumpCount = 0
         }
     }
@@ -78,6 +80,15 @@ class Player {
         }
     }
 
+    switchSprite(nimi) {
+        if (this.image === this.animations[nimi].image) return
+        this.currentFrame = 0;
+        this.image = this.animations[nimi].image
+        this.frames = this.animations[nimi].frames
+        this.frameBuffer = this.animations[nimi].frameBuffer
+    }
+    
+
     // Lisää pelaajalle painovoimaa
     applyGravity() {
         this.velocity.y += this.cravity
@@ -95,6 +106,8 @@ class Player {
                     this.position.y = collisionBlock.position.y + collisionBlock.height + 0.01;
                     break;
                 } else if (this.velocity.y > 0) {
+                    this.velocity.y = 0;
+                    this.jumpCount = 0;
                     this.position.y = collisionBlock.position.y - this.height - 0.01;
                     break;
                 }

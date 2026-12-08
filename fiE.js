@@ -21,7 +21,48 @@ const level1Background = new Sprite({
 })
 
 //Luodaan uusi pelaaja
-const player = new Player({collisionBlocks})
+const player = new Player({
+    collisionBlocks,
+    imageSrc: "./Assets/king/idle.png",
+    frames: 11,
+    animations: {
+        idleRight: {
+            frames: 11,
+            frameBuffer: 10,
+            loop: true,
+            imageSrc: "./Assets/king/idle.png",
+        },
+        idleLeft: {
+            frames: 11,
+            frameBuffer: 10,
+            loop: true,
+            imageSrc: "./Assets/king/idleLeft.png",
+        },
+        runRight: {
+            frames: 8,
+            frameBuffer: 10,
+            loop: true,
+            imageSrc: "./Assets/king/runRight.png",
+        },
+        runLeft: {
+            frames: 8,
+            frameBuffer: 10,
+            loop: true,
+            imageSrc: "./Assets/king/runLeft.png",
+        },
+    }
+    })
+
+// Luodaan ovi
+const doors = [
+    new Sprite({
+        position: {
+            x: 0,
+            y: 0
+        },
+        imageSrc: "./Assets/doorOpen.png",
+    })
+]
 
 const maxJumps = 2
 
@@ -37,6 +78,22 @@ const keys = {
     },
 }
 
+// kamera
+const camera = {
+    x: 0
+}
+
+// Taustan leveys pikseleinä
+const levelWidth = 2048
+
+function updateCamera() {
+
+    // Pelaaja ruudun keskelle
+    camera.x = player.position.x + player.width / 2 - canvas.width / 2
+
+    // Jotta kamera pysyy kentässä
+    camera.x = Math.max(0, Math.min(camera.x, levelWidth -canvas.width))
+}
 
 //animaatio looppi
 //let bottom = y + 100;
@@ -51,14 +108,40 @@ function animate() {
         CollisionBlock.draw();
     })
 
+    doors.forEach((door) => {
+        door.draw()
+    })
+
     // Pelaajan nopeus
     player.velocity.x = 0
-    if (keys.d.pressed) player.velocity.x = 5
-    else if (keys.a.pressed) player.velocity.x = -5
+    if (keys.d.pressed) {
+        player.switchSprite('runRight')
+        player.velocity.x = 5
+        player.lastDirection = 'right'
+    } else if (keys.a.pressed) {
+        player.switchSprite('runLeft')
+        player.velocity.x = -5
+        player.lastDirection = 'left'
+    } else {
+        if (player.lastDirection === 'left') player.switchSprite('idleLeft')
+    else player.switchSprite('idleRight')
+    }
 
-    // kutsuu metodeja, jotka löytyy pelaajaluokasta
-    player.draw()
+    // kutsuu metodia, joka löytyy pelaajaluokasta
     player.update()
+
+    // kutsuu kamera funktiota, siirretään pelaajaa kameran mukana
+    updateCamera()
+
+    c.clearRect(0, 0, canvas.width, canvas.height)
+
+    c.save()
+    c.translate(-camera.x, 0)
+
+    level1Background.draw()
+    player.draw()
+
+    c.restore()
 }
 
 animate()
