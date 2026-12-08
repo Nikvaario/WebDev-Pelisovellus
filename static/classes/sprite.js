@@ -18,6 +18,7 @@ class Sprite {
         this.animations = animations
         this.loop = loop
         this.autoplay = autoplay
+        this.currentAnimation = undefined
 
         if (this.animations) {
             for (let key in this.animations) {
@@ -69,6 +70,14 @@ class Sprite {
         if (this.elapsedFrames % this.frameBuffer === 0) {
             if (this.currentFrame < this.frames - 1) this.currentFrame++;
             else if(this.loop) this.currentFrame = 0;
+        }
+
+        if (this.currentAnimation?.onComplete) {
+            if (this.currentFrame === this.frames - 1 && !this.currentAnimation.isActive) {
+                console.log("hello");
+                this.currentAnimation.onComplete();
+                this.currentAnimation.isActive = true;
+            }
         }
     }
 }
