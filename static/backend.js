@@ -1,8 +1,8 @@
 function sendData(name, stage, coins, health){
-    const data = [{"name": name,
+    const data = {"name": name,
             "stage": stage,
             "coins": coins,
-            "health": health,}];
+            "health": health,};
 
     console.log(data);
 

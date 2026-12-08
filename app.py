@@ -11,13 +11,12 @@ def loadHTML():
 def process():
     try:
         data = request.get_json()
-        print(data)
 
         save_data =  { 
-            "name": data["name"],
-            "stage": data["stage"],
-            "coins": data["coins"],
-            "health": data["health"],
+            "name": data["Data"]["name"],
+            "stage": data["Data"]["stage"],
+           "coins": data["Data"]["coins"],
+            "health": data["Data"]["health"],
         }
 
         response = save_player_data(save_data)
@@ -47,4 +46,4 @@ def save_player_data(data):
                 "status": 500, }
     
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, use_reloader=True)
