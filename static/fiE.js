@@ -177,6 +177,8 @@ function animate() {
     })
 
     // Pelaajan nopeus
+    if (player.preventInput)
+        return
     player.velocity.x = 0
     if (keys.d.pressed) {
         player.switchSprite('runRight')

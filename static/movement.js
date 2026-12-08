@@ -1,6 +1,8 @@
 // Lisätään pelaajalle liikkuvuus
 
 window.addEventListener('keydown', (event) => {
+    if (player.preventInput) 
+        return
     console.log(event.key)
     switch (event.key) {
         case 'w':

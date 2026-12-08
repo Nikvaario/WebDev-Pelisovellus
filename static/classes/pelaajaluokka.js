@@ -135,11 +135,12 @@ class Player extends Sprite {
 
     switchSprite(nimi) {
         if (this.image === this.animations[nimi].image) return
-        this.currentFrame = 0;
+        this.currentFrame = 0
         this.image = this.animations[nimi].image
         this.frames = this.animations[nimi].frames
         this.frameBuffer = this.animations[nimi].frameBuffer
         this.loop = this.animations[nimi].loop
+        this.currentAnimation = this.animations[nimi]
     }
     
 
