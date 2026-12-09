@@ -9,8 +9,7 @@ async function loadEnding(){
         const url = new URL(url_string);
         const coins = url.searchParams.get("coins");
 
-        const div = document.querySelector("#endingText");
-        const p = document.createElement("p");
+        const p = document.querySelector("#endingText");
 
         if (coins < 5) {
             p.innerText = data[2].Text;
@@ -21,8 +20,6 @@ async function loadEnding(){
         else {
             p.innerText = data[0].Text;
         }
-
-        div.append(p);
     }
 }
 
