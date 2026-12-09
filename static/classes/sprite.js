@@ -57,6 +57,7 @@ class Sprite {
         this.autoplay = autoplay
         this.hitbox = hitbox
         this.animationFinished = false;
+        this.currentAnimation = undefined
 
         if (this.animations) {
             for (let key in this.animations) {
@@ -139,6 +140,14 @@ class Sprite {
         } else if (this.collecting) {
             this.animationFinished = true;
             this.autoplay = false;
+            }
+        }
+
+        if (this.currentAnimation?.onComplete) {
+            if (this.currentFrame === this.frames - 1 && !this.currentAnimation.isActive) {
+                console.log("hello");
+                this.currentAnimation.onComplete();
+                this.currentAnimation.isActive = true;
             }
         }
     }
