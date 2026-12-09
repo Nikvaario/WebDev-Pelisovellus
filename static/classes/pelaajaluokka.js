@@ -1,6 +1,6 @@
 // Luodaan pelaaja luokka, jossa annetaan ominaisuudet pelaajalle
 class Player extends Sprite {
-    constructor({collisionBlocks = [], imageSrc, frames = 1, animations, loop}) {
+    constructor({collisionBlocks = [], imageSrc, frames = 1, animations, loop,}) {
         super({imageSrc, frames, animations, loop});
         this.position = {
             x: 200,
@@ -24,6 +24,8 @@ class Player extends Sprite {
         this.jumpCount = 0
         this.maxJumps = 2
         this.lastDirection = 'right'
+
+        this.coins = []
     }
 
     // Päivittää pelaajan sijaintia
@@ -41,14 +43,16 @@ class Player extends Sprite {
 
         this.updateHitbox();
 
+        this.checkForCoinCollisions();
+
         //tää näyttää sen hitboxin, voi poistaa ku on valmis.
-        //c.fillStyle = 'rgba(0,0,255,0.5)'
-        //c.fillRect(
-            //this.hitbox.position.x,
-            //this.hitbox.position.y,
-            //this.hitbox.width,
-            //this.hitbox.height
-        //)
+        c.fillStyle = 'rgba(0,0,255,0.5)'
+        c.fillRect(
+            this.hitbox.position.x,
+            this.hitbox.position.y,
+            this.hitbox.width,
+            this.hitbox.height
+        )
         this.checkForVerticalCollisions();
 
         // Fixi: Päivittää pelaajan alareunaa
@@ -65,7 +69,7 @@ class Player extends Sprite {
         }
     }
 
-    handleInput(keys){// Pelaajan nopeus ja animaatio
+    handleInput(keys){// Pelaajan nopeus ja animaatio// ATM ei kutsuta missää
         if (this.preventInput)
             return;
         this.velocity.x = 0
@@ -178,4 +182,15 @@ class Player extends Sprite {
             }
         }
     }
+
+checkForCoinCollisions() {
+    if (
+        this.hitbox.position.x < coin.hitbox.position.x + coin.hitbox.width &&
+        this.hitbox.position.x + this.hitbox.width > coin.hitbox.position.x &&
+        this.hitbox.position.y < coin.hitbox.position.y + coin.hitbox.height &&
+        this.hitbox.position.y + this.hitbox.height > coin.hitbox.position.y
+    ) {
+        this.coin.collectCoin();
+    }
+}
 }

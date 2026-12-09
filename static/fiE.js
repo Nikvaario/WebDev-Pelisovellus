@@ -13,6 +13,7 @@ let collisionBlocks
 let background
 let doors
 let chest
+let coin
 
 //Luodaan uusi pelaaja
 const player = new Player({
@@ -57,6 +58,8 @@ const player = new Player({
                 player.switchSprite('idleRight');
                 overlay.opacity = 0;
                 player.preventInput = false;
+                console.log('Pelaajan reppu:', player.coins);
+                console.log('Kolikoita yhteensä:', player.coins.length);
             },
         },
     }
@@ -102,8 +105,13 @@ let levels = {
 
             // Luodaan arkku 
             chest = new Chest({ x: 600, y: 324 })
+
+            // Luodaan kolikko
+            coin = new Kolikko();
+            coin.player = player;
+            player.coin = coin;
         }
-    },
+    },    
     2: {
         init: () => {
             // Luo pelin tason palikoille collisionit 2D datasta
@@ -144,9 +152,24 @@ let levels = {
 
             // Luodaan arkku
             chest = new Chest({ x: 600, y: 324 })
+
+            // Luodaan kolikko
+            coin = new Kolikko();
+            coin.player = player;
+            player.coin = coin;
         }
     },
 }
+
+// // Luodaan kolikko
+// const coin = new Kolikko();
+// player.coin = coin;
+// let coinCount = 0;
+// coin.collectCoin();
+
+//Luo laskurin viereen kolikko kuvan
+const coinIcon = new Image();
+coinIcon.src = '../kolikko/kolikko-edestä.png';
 
 // Paina e
 window.addEventListener('keydown', (event) => {
@@ -279,6 +302,18 @@ function animate() {
     chest.draw(c)
     player.draw()
     c.restore()
+
+// canvaksella näkyvä kolikko laskuri
+if (coinIcon.complete && coinIcon.naturalWidth > 0) {
+    c.drawImage(coinIcon, canvas.width - 785, 20, 25, 25);
+}
+c.fillStyle = 'white';
+c.font = '24px Arial';
+c.textAlign = 'left';
+c.fillText(player.coins.length, canvas.width - 750, 42);
+
+    coin.sprite.draw()
+    coin.update()
     
     health.forEach((heart, i) => {
         heart.depleted = i >= state.lives
