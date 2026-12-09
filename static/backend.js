@@ -33,6 +33,7 @@ function startGame() {
 
 function continueGame(){
     const inputName = document.querySelector("input[name=player]").value;
+    var dataFound = false;
 
     fetch("static/playerSaveData.json")
         .then(response => {
@@ -43,8 +44,15 @@ function continueGame(){
         .then(data => {
             for (var item of data){
                 if (item["name"] == inputName) {
-                    changeToGame(item["name"], item["level"], item["coins"], item["health"]);
+                    var loadedData = {"name": item["name"], "level": item["level"], "coins": item["coins"], "health": item["health"]};
+                    dataFound = true;
                 }
+            }
+
+            if (dataFound == true){
+                changeToGame(loadedData["name"], loadedData["level"], loadedData["coins"], loadedData["health"]);
+            } else {
+
             }
         })
 }
