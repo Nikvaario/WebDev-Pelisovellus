@@ -71,6 +71,11 @@ class Kolikko {
     collectCoin() {
         if (this.collected || !this.sprite.loaded) return;
         this.collected = true;
+        player.coins.push('kolikko');
+        console.log(player.coins);
+console.log('Kolikoita repussa:', player.coins.length);
+        coinCount = player.coins.length;
+
         this.sprite.collecting = true;
         this.sprite.switchSprite('collect');
     }

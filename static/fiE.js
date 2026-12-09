@@ -19,7 +19,6 @@ const level1Background = new Sprite({
     },
     imageSrc: '../Assets/backgrounds/backgroundLevel1.png'
 })
-
 //Luodaan uusi pelaaja
 const player = new Player({
     collisionBlocks,
@@ -81,6 +80,10 @@ const coin = new Kolikko();
 player.coin = coin;
 let coinCount = 0;
 coin.collectCoin();
+
+//Luo laskurin viereen kolikko kuvan
+const coinIcon = new Image();
+coinIcon.src = '../kolikko/kolikko-edestä.png';
 
 // Paina e
 window.addEventListener('keydown', (event) => {
@@ -222,7 +225,15 @@ function animate() {
     player.draw()
     c.restore()
 
-    //coin.update()
+// canvaksella näkyvä kolikko laskuri
+if (coinIcon.complete && coinIcon.naturalWidth > 0) {
+    c.drawImage(coinIcon, canvas.width - 785, 20, 25, 25);
+}
+c.fillStyle = 'white';
+c.font = '24px Arial';
+c.textAlign = 'left';
+c.fillText(coinCount, canvas.width - 750, 42);
+
     coin.sprite.draw()
     coin.update()
     

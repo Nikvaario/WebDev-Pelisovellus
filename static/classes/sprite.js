@@ -38,7 +38,6 @@ class Sprite {
 
                     if (this.loadedImages === imageSrc.length) {
                         this.loaded = true;
-                        console.log('Kaikki kolikkokuvat ladattu!');
                     }
                 };
                 image.src = imageSrc[i];
@@ -75,7 +74,7 @@ class Sprite {
 
     // Piirtää kuvan näytölle, mikäli kuvaan viitattu tiedosto on ladattu
     draw() {
-        if (!this.loaded) return
+        if (!this.loaded || (this.collecting && this.animationFinished)) return;
         const cropBox = {
             position: {
                 x: this.images.length > 0 ? 0 : this.width * this.currentFrame,
@@ -91,7 +90,6 @@ class Sprite {
             currentImage = this.images[this.currentFrame];
         }
         c.drawImage(
-            //this.image,
             currentImage, 
             cropBox.position.x,
             cropBox.position.y,
@@ -121,8 +119,6 @@ class Sprite {
         this.elapsedFrames = 0;
         this.width = this.image.width / this.frames;
         this.height = this.image.height;
-        console.log('Nykyinen animaatio:', nimi);
-        console.log('Kuva:', this.image);
     }
 
     play() {

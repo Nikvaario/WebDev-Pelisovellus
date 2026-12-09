@@ -24,6 +24,8 @@ class Player extends Sprite {
         this.jumpCount = 0
         this.maxJumps = 2
         this.lastDirection = 'right'
+
+        this.coins = []
     }
 
     // Päivittää pelaajan sijaintia
