@@ -78,8 +78,9 @@ const chest = new Chest({ x: 600, y: 324 })
 
 // Luodaan kolikko
 const coin = new Kolikko();
-console.log(!!coin.hitbox);
 player.coin = coin;
+let coinCount = 0;
+coin.collectCoin();
 
 // Paina e
 window.addEventListener('keydown', (event) => {

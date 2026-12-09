@@ -187,7 +187,7 @@ checkForCoinCollisions() {
         this.hitbox.position.y < coin.hitbox.position.y + coin.hitbox.height &&
         this.hitbox.position.y + this.hitbox.height > coin.hitbox.position.y
     ) {
-        console.log("Pelaaja osui kolikkoon!");
+        this.coin.collectCoin();
     }
 }
 }

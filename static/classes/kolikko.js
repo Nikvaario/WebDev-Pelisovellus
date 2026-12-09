@@ -4,7 +4,9 @@ class Kolikko {
             x: 450,
             y: 350
         }
-        let coins = []
+        this.visible = true;
+        this.collected = false;
+        //let coins = []
         this.sprite = new Sprite({
             position: this.position,
             imageSrc: [
@@ -18,12 +20,20 @@ class Kolikko {
 
             //width: 10,
             //height: 10,
-            frameBuffer: 6,
+            frameBuffer: 20,
+
+            animations: {
+                collect: {
+                    imageSrc: '../kolikko/item-feedback.png',
+                    frames: 4,
+                    frameBuffer: 5,
+                    loop: false
+                }
+            }
 
 
             
         })
-        let coinCount = 0;
         //this.width = 10;
         //this.height = 10;
 
@@ -34,14 +44,18 @@ class Kolikko {
 
         //this.updateHitbox();
         //this.checkForCoinCollisions();
-        this.sprite.draw()
-        c.fillStyle = 'rgba(0,0,255,0.5)'
-        c.fillRect(
-            this.hitbox.position.x,
-            this.hitbox.position.y,
-            this.hitbox.width,
-            this.hitbox.height
-        );
+        if (this.collected && this.sprite.animationFinished) {
+        this.visible = false;
+        }
+        if (!this.visible) return;
+        // this.sprite.draw()
+        // c.fillStyle = 'rgba(0,0,255,0.5)'
+        // c.fillRect(
+        //     this.hitbox.position.x,
+        //     this.hitbox.position.y,
+        //     this.hitbox.width,
+        //     this.hitbox.height
+        // );
     }
     updateHitbox() {
         this.hitbox = {
@@ -52,5 +66,12 @@ class Kolikko {
             width: 22,
             height: 22,
         }
+    }
+
+    collectCoin() {
+        if (this.collected || !this.sprite.loaded) return;
+        this.collected = true;
+        this.sprite.collecting = true;
+        this.sprite.switchSprite('collect');
     }
 }

@@ -38,6 +38,7 @@ class Sprite {
 
                     if (this.loadedImages === imageSrc.length) {
                         this.loaded = true;
+                        console.log('Kaikki kolikkokuvat ladattu!');
                     }
                 };
                 image.src = imageSrc[i];
@@ -60,9 +61,14 @@ class Sprite {
 
         if (this.animations) {
             for (let key in this.animations) {
-                const image = new Image()
-                image.src = this.animations[key].imageSrc
-                this.animations[key].image = image
+                const image = new Image();
+
+                image.onload = () => {
+                this.animations[key].loaded = true;
+            };
+
+            image.src = this.animations[key].imageSrc;
+            this.animations[key].image = image;
             }
         }
     }
@@ -100,6 +106,24 @@ class Sprite {
             this.updateFrames();
         }
     }
+        // vaihtaa animaatiota
+        switchSprite(nimi) {
+        if (this.image === this.animations[nimi].image) 
+            return;
+        this.image = this.animations[nimi].image;
+        this.frames = this.animations[nimi].frames;
+        this.frameBuffer = this.animations[nimi].frameBuffer;
+        this.loop = this.animations[nimi].loop;
+        this.autoplay = true;
+        this.animationFinished = false;
+        this.images = [];
+        this.currentFrame = 0;
+        this.elapsedFrames = 0;
+        this.width = this.image.width / this.frames;
+        this.height = this.image.height;
+        console.log('Nykyinen animaatio:', nimi);
+        console.log('Kuva:', this.image);
+    }
 
     play() {
         this.autoplay = true // kuvan vaihto totetutetaan
@@ -109,15 +133,17 @@ class Sprite {
     updateFrames() {
         if (!this.autoplay)
             return
-
         this.elapsedFrames++;
+
         if (this.elapsedFrames % this.frameBuffer === 0) {
-            if (this.currentFrame < this.frames - 1) this.currentFrame++;
-            else if(this.loop) this.currentFrame = 0;
-        }
-        else if (this.collecting) {
+            if (this.currentFrame < this.frames - 1) {
+                this.currentFrame++;
+            } else if(this.loop) {
+                this.currentFrame = 0;
+        } else if (this.collecting) {
             this.animationFinished = true;
             this.autoplay = false;
+            }
         }
     }
 }
