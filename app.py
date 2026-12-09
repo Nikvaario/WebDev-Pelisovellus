@@ -45,14 +45,14 @@ def process():
 
 def save_player_data(data):
     try:
-        with open("static/playerSaveData.json", "r") as file:
+        with open("static/json/playerSaveData.json", "r") as file:
             json_data = json.load(file)
             for item in json_data:
                 if item["name"] == data["name"]:
                     json_data.remove(item)
             json_data.append(data)
 
-        with open("static/playerSaveData.json", "w") as file:
+        with open("static/json/playerSaveData.json", "w") as file:
             json.dump(json_data, file)
 
         return { "Message": "Player data succesfully saved to sever!",

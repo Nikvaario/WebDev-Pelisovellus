@@ -35,7 +35,7 @@ function continueGame(){
     const inputName = document.querySelector("input[name=player]").value;
     var dataFound = false;
 
-    fetch("static/playerSaveData.json")
+    fetch("static/json/playerSaveData.json")
         .then(response => {
             if (response.ok) {
                 return response.json(); 

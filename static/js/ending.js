@@ -1,5 +1,5 @@
 async function loadEnding(){
-    const response = await fetch("static/endings.json");
+    const response = await fetch("static/json/endings.json");
     if (response.ok) {
         console.log(response);
         const data = await response.json();
