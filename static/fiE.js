@@ -7,13 +7,15 @@ const tileSize = 100;
 canvas.width = tileSize * 16;
 canvas.height = tileSize * 9
 
+let playerName = "Robert";
+
 // Yksittäisen maailman muuttujat
-let collisionData
-let collisionBlocks
-let background
-let doors
-let chest
-let coin
+let collisionData;
+let collisionBlocks;
+let background;
+let doors;
+let chest;
+let coin;
 
 //Luodaan uusi pelaaja
 const player = new Player({
@@ -53,7 +55,7 @@ const player = new Player({
                 console.log("Suoritettu");
                 overlay.opacity = 1;
                 level++;
-                sendData("test", level, 10, lives)
+                sendData(playerName, level, lives)
                 levels[level].init();
                 player.switchSprite('idleRight');
                 overlay.opacity = 0;
@@ -159,6 +161,9 @@ let levels = {
             player.coin = coin;
         }
     },
+    3: {
+
+    }
 }
 
 // // Luodaan kolikko
@@ -169,7 +174,7 @@ let levels = {
 
 //Luo laskurin viereen kolikko kuvan
 const coinIcon = new Image();
-coinIcon.src = '../kolikko/kolikko-edestä.png';
+coinIcon.src = 'static/Assets/kolikko/kolikko-edestä.png';
 
 // Paina e
 window.addEventListener('keydown', (event) => {

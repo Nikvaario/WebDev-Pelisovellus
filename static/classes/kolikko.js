@@ -10,12 +10,12 @@ class Kolikko {
         this.sprite = new Sprite({
             position: this.position,
             imageSrc: [
-                '../kolikko/kolikko-edestä.png',
-                '../kolikko/kolikko-vähänsivulta2.png',
-                '../kolikko/kolikko-sivulta.png',
+                'static/Assets/kolikko/kolikko-edestä.png',
+                'static/Assets/kolikko/kolikko-vähänsivulta2.png',
+                'static/Assets/kolikko/kolikko-sivulta.png',
                 //'../kolikko/kolikko-takaa.png',
-                '../kolikko/kolikko-sivulta2.png',
-                '../kolikko/kolikko-vähänsivulta.png',
+                'static/Assets/kolikko/kolikko-sivulta2.png',
+                'static/Assets/kolikko/kolikko-vähänsivulta.png',
             ],
 
             //width: 10,
@@ -24,7 +24,7 @@ class Kolikko {
 
             animations: {
                 collect: {
-                    imageSrc: '../kolikko/item-feedback.png',
+                    imageSrc: 'static/Assets/kolikko/item-feedback.png',
                     frames: 4,
                     frameBuffer: 5,
                     loop: false

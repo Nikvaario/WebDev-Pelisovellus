@@ -34,6 +34,9 @@ def save_player_data(data):
     try:
         with open("playerSaveData.json", "r") as file:
             json_data = json.load(file)
+            for item in json_data:
+                if item["name"] == data["name"]:
+                    json_data.remove(item)
             json_data.append(data)
 
         with open("playerSaveData.json", "w") as file:

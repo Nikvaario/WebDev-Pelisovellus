@@ -1,7 +1,7 @@
-function sendData(name, level, coins, health){
+function sendData(name, level, health){
     const data = {"name": name,
             "level": level,
-            "coins": coins,
+            "coins": player.coins.length,
             "health": health,};
 
     console.log(data);

@@ -32,7 +32,7 @@ const rewards = [
     },
     {
         // 100 kolikkoa
-        image: loadImage('../Assets/chests/chestOpenCoins.png'),
+        image: loadImage('static/Assets/chests/chestOpenCoins.png'),
         apply: () => { 
             for (let i = 0; i < 100; i++) {
                 player.coins.push('kolikko');
