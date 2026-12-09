@@ -1,6 +1,6 @@
 body {
     background-color: lightskyblue;
-    background-image: url("tausta.png");
+    background-image: url("../Assets/backgrounds/tausta.png");
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-size: cover;
