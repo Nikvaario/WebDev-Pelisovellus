@@ -7,7 +7,10 @@ const tileSize = 100;
 canvas.width = tileSize * 16;
 canvas.height = tileSize * 9
 
-let playerName = "Robert";
+// Pelaajan nimen asetus
+let url_string = document.location.href;
+let url = new URL(url_string);
+let playerName = url.searchParams.get("name");
 
 // Yksittäisen maailman muuttujat
 let collisionData;
@@ -67,7 +70,7 @@ const player = new Player({
     }
 })
 
-let level = 1
+let level = url.searchParams.get("level");
 let levels = {
     1: {
         init: () => {

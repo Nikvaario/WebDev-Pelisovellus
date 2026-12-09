@@ -1,10 +1,19 @@
 import json
-from flask import Flask, request, render_template
+from flask import Flask, request, render_template, redirect, url_for
 
 app = Flask(__name__, template_folder="templates")
+templateRenderStates = {
+    "Main Menu": True,
+    "Gameplay": False,
+    "End Screen": False,
+}
 
 @app.route("/")
-def loadHTML():
+def loadMenu():
+    return render_template("aloitusnaytto.html")
+
+@app.route("/game")
+def loadGame():
     return render_template("index.html")
 
 @app.route('/process', methods=['POST'])
@@ -32,14 +41,14 @@ def process():
 
 def save_player_data(data):
     try:
-        with open("playerSaveData.json", "r") as file:
+        with open("static/playerSaveData.json", "r") as file:
             json_data = json.load(file)
             for item in json_data:
                 if item["name"] == data["name"]:
                     json_data.remove(item)
             json_data.append(data)
 
-        with open("playerSaveData.json", "w") as file:
+        with open("static/playerSaveData.json", "w") as file:
             json.dump(json_data, file)
 
         return { "Message": "Player data succesfully saved to sever!",
@@ -49,4 +58,4 @@ def save_player_data(data):
                 "status": 500, }
     
 if __name__ == '__main__':
-    app.run(debug=True, use_reloader=True)
+    app.run(host='127.0.0.1', port=3000, use_reloader=True)

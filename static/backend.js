@@ -1,3 +1,6 @@
+// Lähettää pelaajan datan tallennettavaksi serverille
+let inputName
+
 function sendData(name, level, health){
     const data = {"name": name,
             "level": level,
@@ -19,4 +22,34 @@ function sendData(name, level, health){
             console.log(error);
         },
     });
+}
+
+
+function startGame() {
+    const inputName = document.querySelector("input[name=player]").value;
+    console.log("Aloitetaan peli!");
+    changeToGame(inputName, 1, 0 ,3);
+}
+
+function continueGame(){
+    const inputName = document.querySelector("input[name=player]").value;
+
+    fetch("static/playerSaveData.json")
+        .then(response => {
+            if (response.ok) {
+                return response.json(); 
+            }
+        })
+        .then(data => {
+            for (var item of data){
+                if (item["name"] == inputName) {
+                    changeToGame(item["name"], item["level"], item["coins"], item["health"]);
+                }
+            }
+        })
+}
+
+// Vaihtaa sivulle pelinäkymän
+async function changeToGame(name, level, coins, health) {
+    document.location.href = `http://127.0.0.1:3000/game?name=${name}&level=${level}&coins=${coins}&health=${health}`;
 }
