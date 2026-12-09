@@ -13,6 +13,7 @@ let collisionBlocks
 let background
 let doors
 let chest
+let coin
 
 //Luodaan uusi pelaaja
 const player = new Player({
@@ -56,6 +57,8 @@ const player = new Player({
                 player.switchSprite('idleRight');
                 overlay.opacity = 0;
                 player.preventInput = false;
+                console.log('Pelaajan reppu:', player.coins);
+                console.log('Kolikoita yhteensä:', player.coins.length);
             },
         },
     }
@@ -83,10 +86,7 @@ let levels = {
                     y: 0
                 },
                 imageSrc: '../Assets/backgrounds/backgroundLevel1.png'
-            })
-        }
-    }
-    })
+            });
 
             // Luodaan ovi
             doors = [
@@ -104,8 +104,13 @@ let levels = {
 
             // Luodaan arkku 
             chest = new Chest({ x: 600, y: 324 })
+
+            // Luodaan kolikko
+            coin = new Kolikko();
+            coin.player = player;
+            player.coin = coin;
         }
-    },
+    },    
     2: {
         init: () => {
             // Luo pelin tason palikoille collisionit 2D datasta
@@ -146,17 +151,20 @@ let levels = {
 
             // Luodaan arkku
             chest = new Chest({ x: 600, y: 324 })
+
+            // Luodaan kolikko
+            coin = new Kolikko();
+            coin.player = player;
+            player.coin = coin;
         }
     },
 }
-// Luodaan arkku 
-const chest = new Chest({ x: 600, y: 324 })
 
-// Luodaan kolikko
-const coin = new Kolikko();
-player.coin = coin;
-let coinCount = 0;
-coin.collectCoin();
+// // Luodaan kolikko
+// const coin = new Kolikko();
+// player.coin = coin;
+// let coinCount = 0;
+// coin.collectCoin();
 
 //Luo laskurin viereen kolikko kuvan
 const coinIcon = new Image();
@@ -299,7 +307,7 @@ if (coinIcon.complete && coinIcon.naturalWidth > 0) {
 c.fillStyle = 'white';
 c.font = '24px Arial';
 c.textAlign = 'left';
-c.fillText(coinCount, canvas.width - 750, 42);
+c.fillText(player.coins.length, canvas.width - 750, 42);
 
     coin.sprite.draw()
     coin.update()
