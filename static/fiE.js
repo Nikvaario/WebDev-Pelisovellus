@@ -165,7 +165,11 @@ let levels = {
         }
     },
     3: {
-
+        init: () => {
+            changeToEnd(player.coins.length)
+        }
+    },
+    4: {
     }
 }
 

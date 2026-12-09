@@ -52,7 +52,7 @@ function continueGame(){
             if (dataFound == true){
                 changeToGame(loadedData["name"], loadedData["level"], loadedData["coins"], loadedData["health"]);
             } else {
-
+                
             }
         })
 }
@@ -60,4 +60,8 @@ function continueGame(){
 // Vaihtaa sivulle pelinäkymän
 async function changeToGame(name, level, coins, health) {
     document.location.href = `http://127.0.0.1:3000/game?name=${name}&level=${level}&coins=${coins}&health=${health}`;
+}
+
+function changeToEnd(coins){
+    document.location.href = `http://127.0.0.1:3000/ending?coins=${coins}`;
 }

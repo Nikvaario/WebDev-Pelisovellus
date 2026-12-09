@@ -1,5 +1,5 @@
 import json
-from flask import Flask, request, render_template, redirect, url_for
+from flask import Flask, request, render_template
 
 app = Flask(__name__, template_folder="templates")
 templateRenderStates = {
@@ -15,6 +15,10 @@ def loadMenu():
 @app.route("/game")
 def loadGame():
     return render_template("index.html")
+
+@app.route("/ending")
+def loadEnd():
+    return render_template("lopetusnaytto.html")
 
 @app.route('/process', methods=['POST'])
 def process():
