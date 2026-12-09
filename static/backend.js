@@ -1,6 +1,6 @@
-function sendData(name, stage, coins, health){
+function sendData(name, level, coins, health){
     const data = {"name": name,
-            "stage": stage,
+            "level": level,
             "coins": coins,
             "health": health,};
 

@@ -16,42 +16,43 @@ let chest
 
 //Luodaan uusi pelaaja
 const player = new Player({
-    imageSrc: "../Assets/king/idle.png",
+    imageSrc: "static/Assets/king/idle.png",
     frames: 11,
     animations: {
         idleRight: {
             frames: 11,
             frameBuffer: 10,
             loop: true,
-            imageSrc: "./static/Assets/king/idle.png",
+            imageSrc: "static/Assets/king/idle.png",
         },
         idleLeft: {
             frames: 11,
             frameBuffer: 10,
             loop: true,
-            imageSrc: "./static/Assets/king/idleLeft.png",
+            imageSrc: "static/Assets/king/idleLeft.png",
         },
         runRight: {
             frames: 8,
             frameBuffer: 10,
             loop: true,
-            imageSrc: "./static/Assets/king/runRight.png",
+            imageSrc: "static/Assets/king/runRight.png",
         },
         runLeft: {
             frames: 8,
             frameBuffer: 10,
             loop: true,
-            imageSrc: "./static/Assets/king/runLeft.png",
+            imageSrc: "static/Assets/king/runLeft.png",
         },
         enterDoor: {
             frames: 8,
             frameBuffer: 10,
             loop: false,
-            imageSrc: "../Assets/king/enterDoor.png",
+            imageSrc: "static/Assets/king/enterDoor.png",
             onComplete: () => {
                 console.log("Suoritettu");
                 overlay.opacity = 1;
                 level++;
+                sendData("test", level, 10, lives)
                 levels[level].init();
                 player.switchSprite('idleRight');
                 overlay.opacity = 0;
@@ -82,7 +83,7 @@ let levels = {
                     x: 0,
                     y: 0
                 },
-                imageSrc: '../Assets/backgrounds/backgroundLevel1.png'
+                imageSrc: 'static/Assets/backgrounds/backgroundLevel1.png'
             })
 
             // Luodaan ovi
@@ -92,7 +93,7 @@ let levels = {
                     x: 767,
                     y: 270,
                 },
-                imageSrc: "../Assets/doorOpen.png",
+                imageSrc: "static/Assets/doorOpen.png",
                 frames: 5,
                 frameBuffer: 5,
                 loop: false,
@@ -124,7 +125,7 @@ let levels = {
                     x: 0,
                     y: 0
                 },
-                imageSrc: '../Assets/backgrounds/backgroundLevel2.png'
+                imageSrc: 'static/Assets/backgrounds/backgroundLevel2.png'
             })
 
             // Luodaan ovi
@@ -134,7 +135,7 @@ let levels = {
                     x: 772,
                     y: 336,
                 },
-                imageSrc: "../Assets/doorOpen.png",
+                imageSrc: "static/Assets/doorOpen.png",
                 frames: 5,
                 frameBuffer: 5,
                 loop: false,
@@ -162,7 +163,7 @@ const health = [
         y: 20,
         width: 32,
         height: 32,
-        imageSrc: './static/Assets/hearts.png',
+        imageSrc: 'static/Assets/hearts.png',
         spriteCropbox: {
             x: 0,
             y: 0,
@@ -176,7 +177,7 @@ const health = [
         y: 20,
         width: 32,
         height: 32,
-        imageSrc: './static/Assets/hearts.png',
+        imageSrc: 'static/Assets/hearts.png',
         spriteCropbox: {
             x: 0,
             y: 0,
@@ -190,7 +191,7 @@ const health = [
         y: 20,
         width: 32,
         height: 32,
-        imageSrc: './static/Assets/hearts.png',
+        imageSrc: 'static/Assets/hearts.png',
         spriteCropbox: {
             x: 0,
             y: 0,

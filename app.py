@@ -14,7 +14,7 @@ def process():
 
         save_data =  { 
             "name": data["Data"]["name"],
-            "stage": data["Data"]["stage"],
+            "level": data["Data"]["level"],
            "coins": data["Data"]["coins"],
             "health": data["Data"]["health"],
         }
