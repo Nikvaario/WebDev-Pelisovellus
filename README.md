@@ -15,6 +15,7 @@ Tavoite on päästä läpi viimeinen taso.
 - Mahdollisuuksia täynnä oleva arkku
 - Health systeemi
 - Pelin tallennus tasojen välissä sekä sen lataaminen ennen pelin alustamita 
+- Neljä eri lopetusta
 
 ## Tekijät ja työnjako
 - Saila: Painovoima, Hitboksit, Ovien logiikka, Tasojen tekeminen, Kolikot ja html

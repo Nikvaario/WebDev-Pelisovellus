@@ -9,20 +9,24 @@ async function loadEnding(){
         const url = new URL(url_string);
         const coins = url.searchParams.get("coins");
 
-        const p = document.querySelector("#endingText");
-        const h = document.querySelector("#endingTitle");
+        const p = document.querySelector("p");
+        const h = document.querySelector("h2");
 
-        if (coins < 5) {
-            h.innerText = data[2].Type;
-            p.innerText = data[2].Text;
+        if (coins >= 100) {
+            h.innerText = data[3].Type;
+            p.innerText = data[3].Text;
         }
-        else if (coins < 10) {
+        else if (coins >= 40) {
+            h.innerText = data[0].Type;
+            p.innerText = data[0].Text;
+        } 
+        else if (coins >= 20) {
             h.innerText = data[1].Type;
             p.innerText = data[1].Text;
         }
-        else {
-            h.innerText = data[0].Type;
-            p.innerText = data[0].Text;
+        if (coins < 24) {
+            h.innerText = data[2].Type;
+            p.innerText = data[2].Text;
         }
     }
 }
