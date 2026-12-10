@@ -77,7 +77,7 @@ let levels = {
     1: {
         init: () => {
             // Luo pelin tason palikoille collisionit 2D datasta
-            collisionData = collisionsExampleLevel1; 
+            collisionData = level1Collisions; 
             collisionBlocks = collisionData.createObjectsFrom2D();
 
             // Luodaan tausta
@@ -124,7 +124,7 @@ let levels = {
     2: {
         init: () => {
             // Luo pelin tason palikoille collisionit 2D datasta
-            collisionData = collisionsExampleLevel2.parse2D(); 
+            collisionData = level2Collisions 
             collisionBlocks = collisionData.createObjectsFrom2D();
 
             // Alustetaan pelaaja
@@ -142,7 +142,7 @@ let levels = {
                     x: 0,
                     y: 0
                 },
-                imageSrc: 'static/Assets/backgrounds/backgroundLevel2.png'
+                imageSrc: 'static/Assets/backgrounds/Taso2tausta.png'
             })
 
             // Luodaan ovi
@@ -180,7 +180,7 @@ let levels = {
                     x: 0,
                     y: 0
                 },
-                imageSrc: 'static/Assets/backgrounds/testitasokuva.png',
+                imageSrc: 'static/Assets/backgrounds/Taso3tausta.png',
             })
 
             // Luodaan ovi
