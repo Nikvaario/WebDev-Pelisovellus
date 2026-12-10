@@ -22,16 +22,19 @@ const chestMessage = { image: null, timer: 0 };
 const rewards = [
     {
         // +1 elämä
+        weight: 47.5,
         image: loadImage('../Assets/chests/chestOpenHeart.png'),
         apply: () => { state.lives = Math.min(state.lives + 1, maxLives); }
     },
     {
         // -1 elämä
+        weight: 47.5,
         image: loadImage('../Assets/chests/chestOpenLost.png'),
         apply: () => { state.lives = Math.max(state.lives -1, 0); }
     },
     {
         // 100 kolikkoa
+        weight: 5,
         image: loadImage('../Assets/chests/chestOpenCoins.png'),
         apply: () => { 
             for (let i = 0; i < 100; i++) {
@@ -41,6 +44,20 @@ const rewards = [
         }
     }
 ]
+
+function valinta() {
+    // rewards määritellään kunkin painon mukainen summa
+    const total = rewards.reduce((sum, r) => sum + r.weight, 0);
+
+    // arvotaan rewards
+    let roll = Math.random() * total;
+
+    for (const reward of rewards) {
+        if (roll < reward.weight) return reward;
+        roll -= reward.weight;
+    }
+    return rewards[rewards.length -1];
+}
 
 function openChest() {
     const reward = rewards[Math.floor(Math.random() * rewards.length)];
