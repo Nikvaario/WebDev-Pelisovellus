@@ -8,6 +8,7 @@ function sendData(name, level, health){
             "health": health,};
 
     console.log(data);
+    document.location.href = `http://127.0.0.1:3000/game?name=${name}&level=${level}&coins=${player.coins.length}&health=${state.lives}`;
 
     $.ajax({
         type: 'POST',

@@ -9,7 +9,9 @@ function isReady(img) {
 }
 
 // Elämien määrä
-const lives = 3;
+const url_string1 = document.location.href;
+const url1 = new URL(url_string1);
+const lives = url1.searchParams.get("health");
 const maxLives = 3;
 const state = {
     lives: lives,

@@ -224,12 +224,6 @@ let levels = {
     }
 }
 
-// // Luodaan kolikko
-// const coin = new Kolikko();
-// player.coin = coin;
-// let coinCount = 0;
-// coin.collectCoin();
-
 //Luo laskurin viereen kolikko kuvan
 const coinIcon = new Image();
 coinIcon.src = 'static/Assets/kolikko/kolikko-edestä.png';
@@ -347,9 +341,9 @@ function animate() {
     // Piirtää näytölle tason sekä palikoiden collisionit
     background.draw();
 
-    collisionBlocks.forEach(CollisionBlock => {
-        CollisionBlock.draw();
-    })
+    //collisionBlocks.forEach(CollisionBlock => {
+        //CollisionBlock.draw();
+    //})
 
     coins.forEach(kolikko => {
         kolikko.sprite.draw();
