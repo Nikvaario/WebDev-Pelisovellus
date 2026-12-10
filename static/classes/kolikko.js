@@ -4,6 +4,7 @@ class Kolikko {
             x: 450,
             y: 350
         }
+        //this.position = taso3;
         this.visible = true;
         this.collected = false;
         //let coins = []

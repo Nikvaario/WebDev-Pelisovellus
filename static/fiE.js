@@ -158,6 +158,53 @@ let levels = {
             player.coin = coin;
         }
     },
+    3: {
+        init: () => {
+            // Luo pelin tason palikoille collisionit 2D datasta
+            collisionData = collisionsExampleLevel3.parse2D(); 
+            collisionBlocks = collisionData.createObjectsFrom2D();
+
+            // Alustetaan pelaaja
+            player.collisionBlocks = collisionBlocks;
+            player.position.x = 96
+            player.position.y = 140
+
+            if (player.currentAnimation){
+                player.currentAnimation.isActive = false;
+            }
+
+            // Luodaan tausta
+            background = new Sprite({
+                position: {
+                    x: 0,
+                    y: 0
+                },
+                imageSrc: '../Assets/backgrounds/screenshot.png'
+            })
+
+            // Luodaan ovi
+            doors = [
+                new Sprite({
+                position: {
+                    x: 772,
+                    y: 336,
+                },
+                imageSrc: "../Assets/doorOpen.png",
+                frames: 5,
+                frameBuffer: 5,
+                loop: false,
+                autoplay: false,
+            })]
+
+            // Luodaan arkku
+            chest = new Chest({ x: 600, y: 324 })
+
+            // Luodaan kolikko
+            coin = new Kolikko();
+            coin.player = player;
+            player.coin = coin;
+        }
+    },
 }
 
 // // Luodaan kolikko
