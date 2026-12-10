@@ -3,6 +3,9 @@
     <head>
         <meta charset="UTF-8">
         <title>Start menu</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400;1,700&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="../static/css/aloitusnaytto.css">
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <script src="../static/js/backend.js" defer></script>
@@ -12,9 +15,26 @@
             <div class="center">Pelin nimi</div>
         </header>
         
-        <input name="player" type="text" placeholder="Input name">
-        <button onclick="startGame()">Uusi peli</button>
-        <button onclick="continueGame()">Lataa peli</button>
+        <div class="flexbox">
+            <div class="card">
+                <div class="flexbox2">
+                    <div>
+                        <input name="player" type="text" placeholder="Syötä nimi">
+                    </div>
+                    <div>
+                        <button onclick="startGame()">Uusi peli</button>
+                        <button onclick="continueGame()">Lataa peli</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <p>Pelissä pelaaja kerää kolikoita ja etenee seuraavalle tasolle.<br>
+                   Pelaajalla on myös elämäpisteet, joita voi menettää, jos ottaa vahinkoa.<br>
+                   Kun pelaaja on menettänyt kaikki elämäpisteensä, pelaaja "kuolee" ja pelattu taso alkaa alusta.<br>
+                   Tavoite on päästä läpi viimeinen taso.<br>
+                   Näppäimet: WASD: Liiku, E: Interact</p>
+            </div>
+        </div>
         <p id="alert"></p>
     </body>
 </html>
