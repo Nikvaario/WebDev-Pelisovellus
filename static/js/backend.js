@@ -8,7 +8,7 @@ function sendData(name, level, health, coins=player.coins){
             "health": health,};
 
     console.log(data);
-    document.location.href = `https://vikinghood.onrender.com//game?name=${name}&level=${level}&coins=${player.coins}&health=${state.lives}`;
+    document.location.href = `https://vikinghood.onrender.com/game?name=${name}&level=${level}&coins=${player.coins}&health=${state.lives}`;
 
     $.ajax({
         type: 'POST',
@@ -59,9 +59,9 @@ function continueGame(name=document.querySelector("input[name=player]").value){
 
 // Vaihtaa sivulle pelinäkymän
 async function changeToGame(name, level, coins, health) {
-    document.location.href = `https://vikinghood.onrender.com//game?name=${name}&level=${level}&coins=${coins}&health=${health}`;
+    document.location.href = `https://vikinghood.onrender.com/game?name=${name}&level=${level}&coins=${coins}&health=${health}`;
 }
 
 function changeToEnd(coins){
-    document.location.href = `https://vikinghood.onrender.com//ending?coins=${coins}`;
+    document.location.href = `https://vikinghood.onrender.com/ending?coins=${coins}`;
 }

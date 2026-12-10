@@ -64,9 +64,9 @@ const player = new Player({
                 levels[level].init();
                 player.switchSprite('idleRight');
                 overlay.opacity = 0;
-                player.preventInput = false;
                 console.log('Pelaajan reppu:', player.coins);
                 console.log('Kolikoita yhteensä:', player.coins);
+                player.preventInput = false;
             },
         },
     }
