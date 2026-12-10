@@ -32,7 +32,7 @@ async function loadEnding(){
 }
 
 function returnToMenu() {
-    document.location.href = "http://127.0.0.1:3000/";
+    document.location.href = "https://vikinghood.onrender.com";
 }
 
 loadEnding()
