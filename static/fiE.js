@@ -69,7 +69,7 @@ let levels = {
     1: {
         init: () => {
             // Luo pelin tason palikoille collisionit 2D datasta
-            collisionData = collisionsExampleLevel1.parse2D(); 
+            collisionData = collisionsExampleLevel1; 
             collisionBlocks = collisionData.createObjectsFrom2D();
 
             // Alustetaan pelaaja
@@ -85,7 +85,7 @@ let levels = {
                     x: 0,
                     y: 0
                 },
-                imageSrc: '../Assets/backgrounds/backgroundLevel1.png'
+                imageSrc: '../Assets/backgrounds/Taso1tausta.png'
             });
 
             // Luodaan ovi
@@ -161,7 +161,7 @@ let levels = {
     3: {
         init: () => {
             // Luo pelin tason palikoille collisionit 2D datasta
-            collisionData = collisionsExampleLevel3.parse2D(); 
+            collisionData = collisionsExampleLevel3//.parse2D(); 
             collisionBlocks = collisionData.createObjectsFrom2D();
 
             // Alustetaan pelaaja
@@ -201,8 +201,8 @@ let levels = {
 
             // Luodaan kolikko
             coin = new Kolikko();
-            coin.player = player;
-            player.coin = coin;
+            //coin.player = player;
+            //player.coin = coin;
         }
     },
 }
