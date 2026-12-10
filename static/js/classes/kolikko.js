@@ -55,7 +55,7 @@ class Kolikko {
     updateHitbox() {
         this.hitbox = {
             position: {
-                x: this.position.x + 0, // vaihda nää luvut kun näet pelaajan kunnolla.
+                x: this.position.x + 0,
                 y: this.position.y + 0,
             },
             width: 22,

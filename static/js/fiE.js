@@ -77,7 +77,7 @@ let levels = {
     1: {
         init: () => {
             // Luo pelin tason palikoille collisionit 2D datasta
-            collisionData = collisionsExampleLevel1.parse2D(); 
+            collisionData = collisionsExampleLevel1; 
             collisionBlocks = collisionData.createObjectsFrom2D();
 
             // Luodaan tausta
@@ -86,8 +86,8 @@ let levels = {
                     x: 0,
                     y: 0
                 },
-                imageSrc: 'static/Assets/backgrounds/backgroundLevel1.png'
-            })
+                imageSrc: 'static/Assets/backgrounds/Taso1tausta.png'
+            });
 
             // Luodaan ovi
             doors = [
