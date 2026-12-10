@@ -1,6 +1,6 @@
 // Luodaan pelaaja luokka, jossa annetaan ominaisuudet pelaajalle
 class Player extends Sprite {
-    constructor({collisionBlocks = [], imageSrc, frames = 1, animations, loop,}) {
+    constructor({collisionBlocks = [], imageSrc, frames = 1, animations, loop, coinHitboxes = []}) {
         super({imageSrc, frames, animations, loop});
         this.position = {
             x: 200,
@@ -25,6 +25,7 @@ class Player extends Sprite {
         this.maxJumps = 2
         this.lastDirection = 'right'
 
+        this.coinHitboxes = coinHitboxes;
         this.coins = []
     }
 
@@ -183,14 +184,17 @@ class Player extends Sprite {
         }
     }
 
-checkForCoinCollisions() {
-    if (
-        this.hitbox.position.x < coin.hitbox.position.x + coin.hitbox.width &&
-        this.hitbox.position.x + this.hitbox.width > coin.hitbox.position.x &&
-        this.hitbox.position.y < coin.hitbox.position.y + coin.hitbox.height &&
-        this.hitbox.position.y + this.hitbox.height > coin.hitbox.position.y
-    ) {
-        this.coin.collectCoin();
+    checkForCoinCollisions() {
+    for (let i = 0; i < this.coinHitboxes.length; i++){
+        const coin = this.coinHitboxes[i];
+            if (
+                this.hitbox.position.x < coin.hitbox.position.x + coin.hitbox.width &&
+                this.hitbox.position.x + this.hitbox.width > coin.hitbox.position.x &&
+                this.hitbox.position.y < coin.hitbox.position.y + coin.hitbox.height &&
+                this.hitbox.position.y + this.hitbox.height > coin.hitbox.position.y
+            ) {
+                coin.collectCoin();
+            }
     }
 }
 }

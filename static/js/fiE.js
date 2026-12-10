@@ -5,7 +5,7 @@ const c = canvas.getContext("2d");
 const tileSize = 100;
 // tileSize = palikkakoko
 canvas.width = tileSize * 16;
-canvas.height = tileSize * 9
+canvas.height = tileSize * 9;
 
 // Pelaajan nimen asetus
 let url_string = document.location.href;
@@ -13,12 +13,14 @@ let url = new URL(url_string);
 let playerName = url.searchParams.get("name");
 
 // Yksittäisen maailman muuttujat
-let collisionData;
-let collisionBlocks;
-let background;
-let doors;
-let chest;
-let coin;
+let collisionData
+let collisionBlocks
+let background
+let doors
+let chest
+let coin
+let coinCoordinates
+let coins
 
 //Luodaan uusi pelaaja
 const player = new Player({
@@ -78,13 +80,6 @@ let levels = {
             collisionData = collisionsExampleLevel1.parse2D(); 
             collisionBlocks = collisionData.createObjectsFrom2D();
 
-            // Alustetaan pelaaja
-            player.collisionBlocks = collisionBlocks;
-
-            if (player.currentAnimation){
-                player.currentAnimation.isActive = false;
-            }
-
             // Luodaan tausta
             background = new Sprite({
                 position: {
@@ -111,10 +106,19 @@ let levels = {
             // Luodaan arkku 
             chest = new Chest({ x: 600, y: 324 })
 
-            // Luodaan kolikko
-            coin = new Kolikko();
-            coin.player = player;
-            player.coin = coin;
+            // Luodaan kolikot
+            coinCoordinates = level1Coins;
+            coins = coinCoordinates.createObjectsFrom2D();
+
+            // Alustetaan pelaaja
+            player.collisionBlocks = collisionBlocks;
+            player.coinHitboxes = coins;
+            player.position.x = 96
+            player.position.y = 140
+
+            if (player.currentAnimation){
+                player.currentAnimation.isActive = false;
+            }
         }
     },    
     2: {
@@ -158,10 +162,57 @@ let levels = {
             // Luodaan arkku
             chest = new Chest({ x: 600, y: 324 })
 
-            // Luodaan kolikko
-            coin = new Kolikko();
-            coin.player = player;
-            player.coin = coin;
+            // Luodaan kolikot
+            coinCoordinates = level2Coins;
+            coins = coinCoordinates.createObjectsFrom2D();
+        }
+    },
+    3: {
+        init: () => {
+            // Luo pelin tason palikoille collisionit 2D datasta
+            collisionData = Level3Collisions;
+            collisionBlocks = collisionData.createObjectsFrom2D();
+            console.log(collisionBlocks);
+
+            // Luodaan tausta
+            background = new Sprite({
+                position: {
+                    x: 0,
+                    y: 0
+                },
+                imageSrc: '../Assets/backgrounds/testitasokuva.png',
+            })
+
+            // Luodaan ovi
+            doors = [
+                new Sprite({
+                position: {
+                    x: 772,
+                    y: 336,
+                },
+                imageSrc: "../Assets/doorOpen.png",
+                frames: 5,
+                frameBuffer: 5,
+                loop: false,
+                autoplay: false,
+            })]
+
+            // Luodaan arkku
+            chest = new Chest({ x: 600, y: 324 })
+
+            // Luodaan kolikot
+            coinCoordinates = level3Coins;
+            coins = coinCoordinates.createObjectsFrom2D();
+
+            // Alustetaan pelaaja
+            player.collisionBlocks = collisionBlocks;
+            player.coinHitboxes = coins;
+            player.position.x = 96
+            player.position.y = 140
+
+            if (player.currentAnimation){
+                player.currentAnimation.isActive = false;
+            }
         }
     },
     3: {
@@ -278,16 +329,6 @@ function animate() {
     window.requestAnimationFrame(animate)
     //c.fillStyle = "white";
     //c.fillRect(0, 0, canvas.width, canvas.height);
-    
-    // Piirtää näytölle tason sekä palikoiden collisionit
-    background.draw();
-    collisionBlocks.forEach(CollisionBlock => {
-        CollisionBlock.draw();
-    })
-
-    doors.forEach((door) => {
-        door.draw()
-    })
 
     // Pelaajan nopeus
     player.handleInput(keys);
@@ -305,9 +346,15 @@ function animate() {
 
     // Piirtää näytölle tason sekä palikoiden collisionit
     background.draw();
+
     collisionBlocks.forEach(CollisionBlock => {
         CollisionBlock.draw();
     })
+
+    coins.forEach(kolikko => {
+        kolikko.sprite.draw();
+    })
+
     doors.forEach((door) => {
         door.draw()
     })
@@ -324,8 +371,8 @@ c.font = '24px Arial';
 c.textAlign = 'left';
 c.fillText(player.coins.length, canvas.width - 750, 42);
 
-    coin.sprite.draw()
-    coin.update()
+    //coin.sprite.draw()
+    //coin.update()
     
     health.forEach((heart, i) => {
         heart.depleted = i >= state.lives
