@@ -179,7 +179,7 @@ let levels = {
                     x: 0,
                     y: 0
                 },
-                imageSrc: '../Assets/backgrounds/screenshot.png'
+                imageSrc: '../Assets/backgrounds/testitasokuva.png'
             })
 
             // Luodaan ovi
