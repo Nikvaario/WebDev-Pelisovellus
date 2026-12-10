@@ -40,8 +40,8 @@ const rewards = [
         image: loadImage('static/Assets/chests/chestOpenCoins.png'),
         apply: () => { 
             for (let i = 0; i < 100; i++) {
-                player.coins.push('kolikko');
-                console.log('Kolikoita repussa:', player.coins.length);
+                player.coins++;
+                console.log('Kolikoita repussa:', player.coins);
             }
         }
     }

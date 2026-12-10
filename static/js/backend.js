@@ -4,11 +4,11 @@ let inputName
 function sendData(name, level, health){
     const data = {"name": name,
             "level": level,
-            "coins": player.coins.length,
+            "coins": player.coins,
             "health": health,};
 
     console.log(data);
-    document.location.href = `http://127.0.0.1:3000/game?name=${name}&level=${level}&coins=${player.coins.length}&health=${state.lives}`;
+    document.location.href = `http://127.0.0.1:3000/game?name=${name}&level=${level}&coins=${player.coins}&health=${state.lives}`;
 
     $.ajax({
         type: 'POST',

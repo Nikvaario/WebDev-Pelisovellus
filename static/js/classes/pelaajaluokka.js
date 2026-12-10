@@ -26,7 +26,11 @@ class Player extends Sprite {
         this.lastDirection = 'right'
 
         this.coinHitboxes = coinHitboxes;
-        this.coins = []
+
+        this.url_string = document.location.href;
+        this.url = new URL(url_string);
+        this.coins = url.searchParams.get("coins");
+        
     }
 
     // Päivittää pelaajan sijaintia

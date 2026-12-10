@@ -66,7 +66,7 @@ const player = new Player({
                 overlay.opacity = 0;
                 player.preventInput = false;
                 console.log('Pelaajan reppu:', player.coins);
-                console.log('Kolikoita yhteensä:', player.coins.length);
+                console.log('Kolikoita yhteensä:', player.coins);
             },
         },
     }
@@ -219,7 +219,7 @@ let levels = {
     },
     4: {
         init: () => {
-            changeToEnd(player.coins.length)
+            changeToEnd(player.coins)
         }
     }
 }
@@ -363,7 +363,7 @@ if (coinIcon.complete && coinIcon.naturalWidth > 0) {
 c.fillStyle = 'white';
 c.font = '24px Arial';
 c.textAlign = 'left';
-c.fillText(player.coins.length, canvas.width - 750, 42);
+c.fillText(player.coins, canvas.width - 750, 42);
     
     health.forEach((heart, i) => {
         heart.depleted = i >= state.lives
