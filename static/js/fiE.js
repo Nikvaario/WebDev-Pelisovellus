@@ -180,7 +180,7 @@ let levels = {
                     x: 0,
                     y: 0
                 },
-                imageSrc: '../Assets/backgrounds/testitasokuva.png',
+                imageSrc: 'static/Assets/backgrounds/testitasokuva.png',
             })
 
             // Luodaan ovi
@@ -190,7 +190,7 @@ let levels = {
                     x: 772,
                     y: 336,
                 },
-                imageSrc: "../Assets/doorOpen.png",
+                imageSrc: "static/Assets/doorOpen.png",
                 frames: 5,
                 frameBuffer: 5,
                 loop: false,
@@ -215,12 +215,10 @@ let levels = {
             }
         }
     },
-    3: {
+    4: {
         init: () => {
             changeToEnd(player.coins.length)
         }
-    },
-    4: {
     }
 }
 
