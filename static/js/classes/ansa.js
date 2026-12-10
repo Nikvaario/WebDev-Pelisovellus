@@ -7,12 +7,7 @@ class Ansa {
         this.sprite = new Sprite({
             position: this.position,
             imageSrc: [
-                'static/Assets/kolikko/kolikko-edestä.png',
-                'static/Assets/kolikko/kolikko-vähänsivulta2.png',
-                'static/Assets/kolikko/kolikko-sivulta.png',
-                //'../kolikko/kolikko-takaa.png',
-                'static/Assets/kolikko/kolikko-sivulta2.png',
-                'static/Assets/kolikko/kolikko-vähänsivulta.png',
+                'static/Assets/Spikes.png',
             ],
 
             width: 10,
@@ -25,20 +20,14 @@ class Ansa {
     }
 
     update() {
-        //this.updateHitbox();
-        //this.checkForCoinCollisions();
-        if (this.collected && this.sprite.animationFinished) {
-        this.visible = false;
-        }
-        if (!this.visible) return;
-        // this.sprite.draw()
-        // c.fillStyle = 'rgba(0,0,255,0.5)'
-        // c.fillRect(
-        //     this.hitbox.position.x,
-        //     this.hitbox.position.y,
-        //     this.hitbox.width,
-        //     this.hitbox.height
-        // );
+        this.sprite.draw()
+        c.fillStyle = 'rgba(0,0,255,0.5)'
+        c.fillRect(
+            this.hitbox.position.x,
+            this.hitbox.position.y,
+            this.hitbox.width,
+            this.hitbox.height
+        );
     }
 
     updateHitbox() {

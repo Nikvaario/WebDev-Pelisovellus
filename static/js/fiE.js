@@ -21,6 +21,7 @@ let chest
 let coin
 let coinCoordinates
 let coins
+let spikes
 
 //Luodaan uusi pelaaja
 const player = new Player({
@@ -110,6 +111,8 @@ let levels = {
             coinCoordinates = level1Coins;
             coins = coinCoordinates.createObjectsFrom2D();
 
+            spikes = new Ansa();
+
             // Alustetaan pelaaja
             player.collisionBlocks = collisionBlocks;
             player.coinHitboxes = coins;
@@ -153,6 +156,8 @@ let levels = {
 
             // Luodaan arkku
             chest = new Chest({ x: 120, y: 192 })
+
+            spikes = new Ansa();
 
             // Luodaan kolikot
             coinCoordinates = level2Coins;
@@ -201,6 +206,8 @@ let levels = {
 
             // Luodaan arkku
             chest = new Chest({ x: 970, y: 152 })
+
+            spikes = new Ansa();
 
             // Luodaan kolikot
             coinCoordinates = level3Coins;
@@ -355,6 +362,8 @@ function animate() {
     chest.draw(c)
     player.draw()
     c.restore()
+
+    spikes.draw()
 
     // canvaksella näkyvä kolikko laskuri
     if (coinIcon.complete && coinIcon.naturalWidth > 0) {

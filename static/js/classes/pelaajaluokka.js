@@ -200,4 +200,18 @@ class Player extends Sprite {
             }   
         }
     }
+
+        checkForSpikesCollisions() {
+        for (let i = 0; i < this.spikesHitboxes.length; i++){
+            const coin = this.spikesHitboxes[i];
+                if (
+                    this.hitbox.position.x < spikes.hitbox.position.x + spikes.hitbox.width &&
+                    this.hitbox.position.x + this.hitbox.width > spikes.hitbox.position.x &&
+                    this.hitbox.position.y < spikes.hitbox.position.y + spikes.hitbox.height &&
+                    this.hitbox.position.y + this.hitbox.height > spikes.hitbox.position.y
+                ) {
+                    spikes.collectSpikes();
+            }   
+        }
+    }
 }
