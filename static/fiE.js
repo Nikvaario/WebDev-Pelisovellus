@@ -5,7 +5,7 @@ const c = canvas.getContext("2d");
 const tileSize = 100;
 // tileSize = palikkakoko
 canvas.width = tileSize * 16;
-canvas.height = tileSize * 9
+canvas.height = tileSize * 9;
 
 // Yksittäisen maailman muuttujat
 let collisionData
@@ -64,7 +64,7 @@ const player = new Player({
     }
 })
 
-let level = 1
+let level = 3
 let levels = {
     1: {
         init: () => {
@@ -161,7 +161,7 @@ let levels = {
     3: {
         init: () => {
             // Luo pelin tason palikoille collisionit 2D datasta
-            collisionData = collisionsExampleLevel3.parse2D(); 
+            collisionData = collisionsExampleLevel3;
             collisionBlocks = collisionData.createObjectsFrom2D();
 
             // Alustetaan pelaaja
@@ -179,7 +179,7 @@ let levels = {
                     x: 0,
                     y: 0
                 },
-                imageSrc: '../Assets/backgrounds/testitasokuva.png'
+                imageSrc: '../Assets/backgrounds/testitasokuva.png',
             })
 
             // Luodaan ovi

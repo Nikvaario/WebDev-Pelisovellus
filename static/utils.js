@@ -22,8 +22,8 @@ Array.prototype.createObjectsFrom2D = function () {
                 // Luo uuden collisionBlockin listaan
                 objects.push(new CollisionBlock({
                     position: {
-                        x: x * 64,
-                        y: y * 64,
+                        x: x * 40,
+                        y: y * 40,
                     }
                 }))
             }
