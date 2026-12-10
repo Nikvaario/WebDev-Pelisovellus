@@ -11,7 +11,7 @@ function isReady(img) {
 // Elämien määrä
 const url_string1 = document.location.href;
 const url1 = new URL(url_string1);
-const lives = url1.searchParams.get("health");
+const lives = Number(url1.searchParams.get("health")) || 3;
 const maxLives = 3;
 const state = {
     lives: lives,
@@ -66,7 +66,7 @@ function valinta() {
 }
 
 function openChest() {
-    const reward = rewards[Math.floor(Math.random() * rewards.length)];
+    const reward = valinta();
 
     reward.apply();
 
