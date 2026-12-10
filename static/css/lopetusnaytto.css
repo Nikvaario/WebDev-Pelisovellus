@@ -6,10 +6,32 @@ body {
     background-size: cover;
 }
 
+.cantarell-regular {
+  font-family: "Cantarell", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
 p {
     color: black;
     text-align: center;
     padding: 10px;
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+button {
+    font-family: "Pixelify Sans", sans-serif;
+    text-align: center;
+    font-size: 20px;
+}
+
+.center {   
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 100px;
 }
 
 #endingText {
@@ -20,12 +42,15 @@ p {
     background-color: lightblue;
 }
 
-.center {
-    color: black;
-    font-size: 30px;
-    font-weight: bold;
-    display: flex;
-    justify-content: center;
+.flexbox {
     align-items: center;
-    height: 700px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 200px;
+
+    background-color: rgb(0, 123, 255);
+    padding: 10px;
+    border: 2px solid black;
 }
+
