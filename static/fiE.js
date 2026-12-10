@@ -74,13 +74,6 @@ let levels = {
             collisionData = collisionsExampleLevel1.parse2D(); 
             collisionBlocks = collisionData.createObjectsFrom2D();
 
-            // Alustetaan pelaaja
-            player.collisionBlocks = collisionBlocks;
-
-            if (player.currentAnimation){
-                player.currentAnimation.isActive = false;
-            }
-
             // Luodaan tausta
             background = new Sprite({
                 position: {
@@ -107,10 +100,19 @@ let levels = {
             // Luodaan arkku 
             chest = new Chest({ x: 600, y: 324 })
 
-            // Luodaan kolikko
-            coin = new Kolikko();
-            coin.player = player;
-            player.coin = coin;
+            // Luodaan kolikot
+            coinCoordinates = level1Coins;
+            coins = coinCoordinates.createObjectsFrom2D();
+
+            // Alustetaan pelaaja
+            player.collisionBlocks = collisionBlocks;
+            player.coinHitboxes = coins;
+            player.position.x = 96
+            player.position.y = 140
+
+            if (player.currentAnimation){
+                player.currentAnimation.isActive = false;
+            }
         }
     },    
     2: {
@@ -154,16 +156,15 @@ let levels = {
             // Luodaan arkku
             chest = new Chest({ x: 600, y: 324 })
 
-            // Luodaan kolikko
-            //coin = new Kolikko();
-            //coin.player = player;
-            //player.coin = coin;
+            // Luodaan kolikot
+            coinCoordinates = level2Coins;
+            coins = coinCoordinates.createObjectsFrom2D();
         }
     },
     3: {
         init: () => {
             // Luo pelin tason palikoille collisionit 2D datasta
-            collisionData = collisionsExampleLevel3;
+            collisionData = Level3Collisions;
             collisionBlocks = collisionData.createObjectsFrom2D();
             console.log(collisionBlocks);
 
@@ -193,8 +194,8 @@ let levels = {
             // Luodaan arkku
             chest = new Chest({ x: 600, y: 324 })
 
-            // Luodaan kolikko
-            coinCoordinates = taso3;
+            // Luodaan kolikot
+            coinCoordinates = level3Coins;
             coins = coinCoordinates.createObjectsFrom2D();
 
             // Alustetaan pelaaja
