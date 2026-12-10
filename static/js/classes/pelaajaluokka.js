@@ -41,6 +41,7 @@ class Player extends Sprite {
 
         this.checkForHorizontalCollisions();
         this.applyGravity();
+        if (this.velocity.y < -5) console.log('aikana vy=', this.velocity.y, 'position', this.position.y)
 
         this.updateHitbox();
 
@@ -60,14 +61,14 @@ class Player extends Sprite {
         this.sides.bottom = this.position.y + this.height
 
                     // pohjan päällä/yläpuolella
-        if (this.sides.bottom + this.velocity.y < canvas.height) {
+        /* if (this.sides.bottom + this.velocity.y < canvas.height) {
             // velocity hyppyihin
             if (this.velocity.y > 15) this.velocity.y = 15
         } else {
         this.velocity.y = 0
         this.position.y = canvas.height - this.height
         this.jumpCount = 0
-        }
+        } */
     }
 
     handleInput(keys){// Pelaajan nopeus ja animaatio// ATM ei kutsuta missää
@@ -151,7 +152,8 @@ class Player extends Sprite {
 
     // Lisää pelaajalle painovoimaa
     applyGravity() {
-        this.velocity.y += this.cravity
+        const g = this.velocity.y > 0 ? this.cravity * 1.8 : this.cravity
+        this.velocity.y = Math.min(this.velocity.y + g, 18)
         this.position.y += this.velocity.y
     }
 

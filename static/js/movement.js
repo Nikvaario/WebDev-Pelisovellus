@@ -1,4 +1,5 @@
 // Lisätään pelaajalle liikkuvuus
+let wHeld = false
 
 window.addEventListener('keydown', (event) => {
     if (player.preventInput) 
@@ -6,10 +7,14 @@ window.addEventListener('keydown', (event) => {
     console.log(event.key)
     switch (event.key) {
         case 'w':
+        case 'W':
         // Hyppy
+        if (wHeld) break
+        wHeld = true
+            console.log("hyppy, jumpcount=", player.jumpCount, player.maxJumps)
             if (player.jumpCount < player.maxJumps) {
-                player.velocity.y = -14
-                player.jumpCount++ 
+                player.velocity.y = -10
+                player.jumpCount++
             }
             break
 
@@ -47,6 +52,11 @@ window.addEventListener('keydown', (event) => {
 
 window.addEventListener('keyup', (event) => {
     switch (event.key) {
+        case 'w':
+        case 'W':
+            wHeld = false
+            break
+            
         case 'a':
         // Pysähtyy
             keys.a.pressed = false
