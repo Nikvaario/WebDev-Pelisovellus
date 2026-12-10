@@ -10,14 +10,18 @@ async function loadEnding(){
         const coins = url.searchParams.get("coins");
 
         const p = document.querySelector("#endingText");
+        const h = document.querySelector("#endingTitle");
 
         if (coins < 5) {
+            h.innerText = data[2].Type;
             p.innerText = data[2].Text;
         }
         else if (coins < 10) {
+            h.innerText = data[1].Type;
             p.innerText = data[1].Text;
         }
         else {
+            h.innerText = data[0].Type;
             p.innerText = data[0].Text;
         }
     }
