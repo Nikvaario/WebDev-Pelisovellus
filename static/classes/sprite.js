@@ -7,7 +7,7 @@ class Sprite {
         frameBuffer = 4, 
         loop = true, 
         autoplay = true, 
-        hitbox = {x: 0, y: 0, width: 0, height: 0,}
+        hitbox = {x: 0, y: 0, width: 0, height: 0,},
         }
     ) 
     {
