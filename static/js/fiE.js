@@ -370,7 +370,7 @@ function animate() {
         heart.draw(c)
     })
 
-    if (!chest.opened && chest.near(player)) {
+    /* if (!chest.opened && chest.near(player)) {
         c.fillStyle = 'white'
         c.strokeStyle = 'black'
         c.lineWidth = 4
@@ -380,9 +380,9 @@ function animate() {
         const textX = chest.x + chest.width / 2 - camera.x
         const textY = chest.y - 15
 
-        c.strokeText('Paina E', textX, textY)
-        c.fillText('Paina E', textX, textY)
-    }
+        c.strokeText('Paina e', textX, textY)
+        c.fillText('Paina e', textX, textY)
+    } */
 
     c.save();
     c.globalAlpha = overlay.opacity;
