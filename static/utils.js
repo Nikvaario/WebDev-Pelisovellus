@@ -18,12 +18,21 @@ Array.prototype.createObjectsFrom2D = function () {
     const objects = [];
     this.forEach((row, y) => {
         row.forEach((symbol, x) => {
-            if (symbol !== 0) {
+            if (symbol === 1) {
                 // Luo uuden collisionBlockin listaan
                 objects.push(new CollisionBlock({
                     position: {
                         x: x * 40,
                         y: y * 40,
+                    }
+                }))
+            }
+            else if (symbol === 42) {
+                // Luo uuden kolikon listaan
+                objects.push(new Kolikko({
+                    position: {
+                        x: (x + 0.3)* 40,
+                        y: (y + 0.25) * 40,
                     }
                 }))
             }

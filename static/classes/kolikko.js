@@ -1,9 +1,8 @@
 class Kolikko {
-    constructor() {
-        this.position = {
-            x: 450,
-            y: 350
-        }
+    constructor({ position }) {
+        this.position = position
+        this.width = 40;
+        this.height = 40;
         //this.position = taso3;
         this.visible = true;
         this.collected = false;
@@ -19,8 +18,8 @@ class Kolikko {
                 '../kolikko/kolikko-vähänsivulta.png',
             ],
 
-            //width: 10,
-            //height: 10,
+            width: 10,
+            height: 10,
             frameBuffer: 20,
 
             animations: {
@@ -31,18 +30,12 @@ class Kolikko {
                     loop: false
                 }
             }
-
-
-            
         })
-        //this.width = 10;
-        //this.height = 10;
-
+        
         this.updateHitbox();
     }
 
     update() {
-
         //this.updateHitbox();
         //this.checkForCoinCollisions();
         if (this.collected && this.sprite.animationFinished) {
@@ -58,6 +51,7 @@ class Kolikko {
         //     this.hitbox.height
         // );
     }
+
     updateHitbox() {
         this.hitbox = {
             position: {
