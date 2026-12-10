@@ -19,16 +19,19 @@ window.addEventListener('keydown', (event) => {
             break
 
         case 'a':
+        case 'A':
         // Liiku vasemmalle
             keys.a.pressed = true
             break
 
         case 'd':
+        case 'D':
         // Liiku oikealle
             keys.d.pressed = true
             break
         
         case 'e':
+        case 'E':
             for (let i = 0; i < doors.length; i++) {
                 const door = doors[i]
 
@@ -56,13 +59,15 @@ window.addEventListener('keyup', (event) => {
         case 'W':
             wHeld = false
             break
-            
+
         case 'a':
+        case 'A':
         // Pysähtyy
             keys.a.pressed = false
             break
 
         case 'd':
+        case 'D':
         // Pysähtyy
             keys.d.pressed = false
             break
