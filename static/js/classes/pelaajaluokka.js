@@ -188,16 +188,16 @@ class Player extends Sprite {
     }
 
     checkForCoinCollisions() {
-    for (let i = 0; i < this.coinHitboxes.length; i++){
-        const coin = this.coinHitboxes[i];
-            if (
-                this.hitbox.position.x < coin.hitbox.position.x + coin.hitbox.width &&
-                this.hitbox.position.x + this.hitbox.width > coin.hitbox.position.x &&
-                this.hitbox.position.y < coin.hitbox.position.y + coin.hitbox.height &&
-                this.hitbox.position.y + this.hitbox.height > coin.hitbox.position.y
-            ) {
-                coin.collectCoin();
-            }
+        for (let i = 0; i < this.coinHitboxes.length; i++){
+            const coin = this.coinHitboxes[i];
+                if (
+                    this.hitbox.position.x < coin.hitbox.position.x + coin.hitbox.width &&
+                    this.hitbox.position.x + this.hitbox.width > coin.hitbox.position.x &&
+                    this.hitbox.position.y < coin.hitbox.position.y + coin.hitbox.height &&
+                    this.hitbox.position.y + this.hitbox.height > coin.hitbox.position.y
+                ) {
+                    coin.collectCoin();
+            }   
+        }
     }
-}
 }

@@ -1,10 +1,10 @@
 // Lähettää pelaajan datan tallennettavaksi serverille
 let inputName
 
-function sendData(name, level, health){
+function sendData(name, level, health, coins=player.coins){
     const data = {"name": name,
             "level": level,
-            "coins": player.coins,
+            "coins": coins,
             "health": health,};
 
     console.log(data);
@@ -25,15 +25,14 @@ function sendData(name, level, health){
     });
 }
 
-
 function startGame() {
     const inputName = document.querySelector("input[name=player]").value;
     console.log("Aloitetaan peli!");
     changeToGame(inputName, 1, 0 ,3);
 }
 
-function continueGame(){
-    const inputName = document.querySelector("input[name=player]").value;
+function continueGame(name=document.querySelector("input[name=player]").value){
+    const inputName = name
     var dataFound = false;
 
     fetch("static/json/playerSaveData.json")

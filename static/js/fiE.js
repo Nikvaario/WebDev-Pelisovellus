@@ -356,14 +356,14 @@ function animate() {
     player.draw()
     c.restore()
 
-// canvaksella näkyvä kolikko laskuri
-if (coinIcon.complete && coinIcon.naturalWidth > 0) {
-    c.drawImage(coinIcon, canvas.width - 785, 20, 25, 25);
-}
-c.fillStyle = 'white';
-c.font = '24px Arial';
-c.textAlign = 'left';
-c.fillText(player.coins, canvas.width - 750, 42);
+    // canvaksella näkyvä kolikko laskuri
+    if (coinIcon.complete && coinIcon.naturalWidth > 0) {
+        c.drawImage(coinIcon, canvas.width - 785, 20, 25, 25);
+    }
+    c.fillStyle = 'white';
+    c.font = '24px Arial';
+    c.textAlign = 'left';
+    c.fillText(player.coins, canvas.width - 750, 42);
     
     health.forEach((heart, i) => {
         heart.depleted = i >= state.lives

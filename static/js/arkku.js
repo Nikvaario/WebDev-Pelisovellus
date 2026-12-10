@@ -32,7 +32,11 @@ const rewards = [
         // -1 elämä
         weight: 47.5,
         image: loadImage('static/Assets/chests/chestOpenLost.png'),
-        apply: () => { state.lives = Math.max(state.lives -1, 0); }
+        apply: () => { state.lives = Math.max(state.lives -1, 0);
+            if (state.lives == 0) {
+                continueGame(url1.searchParams.get("name"));
+            }
+         }
     },
     {
         // 100 kolikkoa
