@@ -23,19 +23,19 @@ const rewards = [
     {
         // +1 elämä
         weight: 47.5,
-        image: loadImage('../Assets/chests/chestOpenHeart.png'),
+        image: loadImage('static/Assets/chests/chestOpenHeart.png'),
         apply: () => { state.lives = Math.min(state.lives + 1, maxLives); }
     },
     {
         // -1 elämä
         weight: 47.5,
-        image: loadImage('../Assets/chests/chestOpenLost.png'),
+        image: loadImage('static/Assets/chests/chestOpenLost.png'),
         apply: () => { state.lives = Math.max(state.lives -1, 0); }
     },
     {
         // 100 kolikkoa
         weight: 5,
-        image: loadImage('../Assets/chests/chestOpenCoins.png'),
+        image: loadImage('static/Assets/chests/chestOpenCoins.png'),
         apply: () => { 
             for (let i = 0; i < 100; i++) {
                 player.coins.push('kolikko');
