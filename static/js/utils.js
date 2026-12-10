@@ -27,7 +27,7 @@ Array.prototype.createObjectsFrom2D = function () {
                     }
                 }))
             }
-            else if (symbol === 42) {
+            else if (symbol === 23) {
                 // Luo uuden kolikon listaan
                 objects.push(new Kolikko({
                     position: {

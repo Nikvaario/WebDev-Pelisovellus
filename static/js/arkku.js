@@ -79,7 +79,7 @@ class Chest {
     }
 
     near(player) {
-        const margin = 20;
+        const margin = 3;
         return (
             player.position.x + player.width > this.x - margin &&
             player.position.x < this.x + this.width + margin &&

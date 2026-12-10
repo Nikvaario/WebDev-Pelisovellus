@@ -17,7 +17,7 @@ class Player extends Sprite {
         }
 
         // Max hypyt ja hyppylaskuri, cravity määrittää hyppyä
-        this.cravity = 0.5
+        this.cravity = 0.45
 
         this.collisionBlocks = collisionBlocks;
 
@@ -140,7 +140,6 @@ class Player extends Sprite {
 
     switchSprite(nimi) {
         if (this.image === this.animations[nimi].image) return
-        console.log("Hello!");
         this.currentFrame = 0
         this.image = this.animations[nimi].image
         this.frames = this.animations[nimi].frames

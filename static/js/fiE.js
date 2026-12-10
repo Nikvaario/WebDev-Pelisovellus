@@ -93,8 +93,8 @@ let levels = {
             doors = [
                 new Sprite({
                 position: {
-                    x: 767,
-                    y: 270,
+                    x: 2212,
+                    y: 328,
                 },
                 imageSrc: "static/Assets/doorOpen.png",
                 frames: 5,
@@ -104,7 +104,7 @@ let levels = {
             })]
 
             // Luodaan arkku 
-            chest = new Chest({ x: 600, y: 324 })
+            chest = new Chest({ x: 1800, y: 152 })
 
             // Luodaan kolikot
             coinCoordinates = level1Coins;
@@ -114,7 +114,7 @@ let levels = {
             player.collisionBlocks = collisionBlocks;
             player.coinHitboxes = coins;
             player.position.x = 96
-            player.position.y = 140
+            player.position.y = 400
 
             if (player.currentAnimation){
                 player.currentAnimation.isActive = false;
@@ -127,14 +127,6 @@ let levels = {
             collisionData = level2Collisions 
             collisionBlocks = collisionData.createObjectsFrom2D();
 
-            // Alustetaan pelaaja
-            player.collisionBlocks = collisionBlocks;
-            player.position.x = 96
-            player.position.y = 140
-
-            if (player.currentAnimation){
-                player.currentAnimation.isActive = false;
-            }
 
             // Luodaan tausta
             background = new Sprite({
@@ -149,8 +141,8 @@ let levels = {
             doors = [
                 new Sprite({
                 position: {
-                    x: 772,
-                    y: 336,
+                    x: 2212,
+                    y: 130,
                 },
                 imageSrc: "static/Assets/doorOpen.png",
                 frames: 5,
@@ -160,11 +152,21 @@ let levels = {
             })]
 
             // Luodaan arkku
-            chest = new Chest({ x: 600, y: 324 })
+            chest = new Chest({ x: 120, y: 192 })
 
             // Luodaan kolikot
             coinCoordinates = level2Coins;
             coins = coinCoordinates.createObjectsFrom2D();
+
+            // Alustetaan pelaaja
+            player.collisionBlocks = collisionBlocks;
+            player.coinHitboxes = coins;
+            player.position.x = 60
+            player.position.y = 370
+
+            if (player.currentAnimation){
+                player.currentAnimation.isActive = false;
+            }
         }
     },
     3: {
@@ -187,8 +189,8 @@ let levels = {
             doors = [
                 new Sprite({
                 position: {
-                    x: 772,
-                    y: 336,
+                    x: 2213,
+                    y: 450,
                 },
                 imageSrc: "static/Assets/doorOpen.png",
                 frames: 5,
@@ -198,7 +200,7 @@ let levels = {
             })]
 
             // Luodaan arkku
-            chest = new Chest({ x: 600, y: 324 })
+            chest = new Chest({ x: 970, y: 152 })
 
             // Luodaan kolikot
             coinCoordinates = level3Coins;
@@ -207,8 +209,8 @@ let levels = {
             // Alustetaan pelaaja
             player.collisionBlocks = collisionBlocks;
             player.coinHitboxes = coins;
-            player.position.x = 96
-            player.position.y = 140
+            player.position.x = 60
+            player.position.y = 250
 
             if (player.currentAnimation){
                 player.currentAnimation.isActive = false;
@@ -306,7 +308,7 @@ const camera = {
 }
 
 // Taustan leveys pikseleinä
-const levelWidth = 2048
+const levelWidth = 2400
 
 function updateCamera() {
 
@@ -368,9 +370,6 @@ c.fillStyle = 'white';
 c.font = '24px Arial';
 c.textAlign = 'left';
 c.fillText(player.coins.length, canvas.width - 750, 42);
-
-    //coin.sprite.draw()
-    //coin.update()
     
     health.forEach((heart, i) => {
         heart.depleted = i >= state.lives
